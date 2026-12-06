@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>عرض متحرك – الاختبارات المركزية</title>
+<style>
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Cairo;font-weight:800;src:url(fonts/cairo-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+FB50-FDFF,U+FE70-FEFF,U+200C-200E}
+@font-face{font-family:Cairo;font-weight:400;src:url(fonts/cairo-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:700;src:url(fonts/cairo-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:Cairo;font-weight:800;src:url(fonts/cairo-latin-800-normal.woff2) format('woff2')}
+:root{--navy:#15445A;--green:#07A869;--teal:#0DA9A6;--blue:#3D7EB9;--mint:#D9F1EC;--ink:#15445A}
+*{box-sizing:border-box}
+html,body{margin:0;background:#0f1622;height:100%}
+body{display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:Cairo,Arial,sans-serif}
+#fit{width:1920px;height:1080px;transform-origin:center center;flex:none}
+#stage{position:relative;width:1920px;height:1080px;background:#fff;overflow:hidden;color:var(--ink)}
+/* frame */
+.top{position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(90deg,#3D7EB9,#0DA9A6 50%,#07A869);display:flex;align-items:center;justify-content:flex-start;padding:0 70px;gap:26px;color:#fff}
+.moeLogo{height:112px;width:auto;display:block}
+.dotsLogo{display:grid;grid-template-columns:repeat(7,12px);gap:7px}
+.dotsLogo i{width:12px;height:12px;border-radius:50%;background:#7fd1b0;display:block}
+.dotsLogo i:nth-child(3n){background:#5fb8d6}.dotsLogo i:nth-child(4n){opacity:.35}
+.hdr{display:flex;flex-direction:column;gap:2px;font-weight:700;font-size:26px;line-height:1.35}
+.hdr .s{font-size:22px;font-weight:400;opacity:.9}
+.topline{position:absolute;top:150px;left:0;right:0;height:8px;background:linear-gradient(90deg,var(--teal),var(--green))}
+.pill{position:absolute;top:205px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--blue),var(--teal) 55%,var(--green));color:#fff;font-weight:800;font-size:40px;padding:10px 54px 16px;border-radius:999px;box-shadow:0 10px 30px -12px rgba(29,39,57,.5);white-space:nowrap}
+.sig{position:absolute;bottom:92px;left:90px;right:90px;display:flex;justify-content:space-between;font-weight:700;font-size:28px;color:#15445A}
+.foot{position:absolute;bottom:0;left:0;right:0;height:62px;background:linear-gradient(90deg,var(--green),var(--teal) 50%,var(--blue));color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;letter-spacing:.3px}
+.deco{position:absolute;border-radius:50%;background:var(--mint);opacity:.55}
+/* scenes */
+.scene{position:absolute;inset:300px 90px 160px 90px;opacity:0;animation:sc var(--dur) linear calc(var(--s)*1s) 1 both}
+@keyframes sc{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+.txt{position:absolute;left:0;top:0;bottom:0;width:900px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:58px;font-weight:800;line-height:1.65;color:#15445A;padding:0 20px}
+.txt .w{display:inline-block;opacity:0;animation:wIn .45s ease-out calc((var(--s) + var(--d))*1s) both}
+.txt .w.hl{color:var(--green)}
+@keyframes wIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.card{position:absolute;right:0;top:10px;bottom:10px;width:780px;border-radius:60px;background:linear-gradient(145deg,#e6f6f1,#cfeee6);box-shadow:inset 0 0 0 3px #bfe6da;overflow:hidden;animation:cardIn .7s cubic-bezier(.2,1.3,.4,1) calc(var(--s)*1s) both}
+@keyframes cardIn{from{transform:scale(.85);opacity:0}to{transform:none;opacity:1}}
+.card svg{position:absolute;inset:0;width:100%;height:100%}
+.full{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.big{background:linear-gradient(90deg,var(--blue),var(--teal) 55%,var(--green));color:#fff;font-size:84px;font-weight:800;padding:30px 90px 44px;border-radius:40px;box-shadow:0 24px 50px -20px rgba(29,39,57,.55);animation:bigIn 1s cubic-bezier(.2,1.3,.4,1) calc((var(--s) + .2)*1s) both;text-align:center;line-height:1.4}
+.sub{font-size:44px;font-weight:700;color:#15445A;opacity:0;animation:wIn .6s ease-out calc((var(--s) + 1.2)*1s) both}
+@keyframes bigIn{from{transform:scale(.6);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+/* svg anim helpers */
+svg *{transform-box:fill-box}
+.pop{transform-origin:center;animation:pop .6s cubic-bezier(.2,1.5,.4,1) calc((var(--s) + var(--d,0))*1s) both}
+@keyframes pop{from{transform:scale(0);opacity:0}to{transform:scale(1);opacity:1}}
+.rise{transform-origin:bottom center;animation:rise .8s cubic-bezier(.2,1.2,.4,1) calc((var(--s) + var(--d,0))*1s) both}
+@keyframes rise{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.slideL{animation:slL .8s ease-out calc((var(--s) + var(--d,0))*1s) both}
+@keyframes slL{from{transform:translateX(-140px);opacity:0}to{transform:none;opacity:1}}
+.slideR{animation:slR .8s ease-out calc((var(--s) + var(--d,0))*1s) both}
+@keyframes slR{from{transform:translateX(140px);opacity:0}to{transform:none;opacity:1}}
+.bob{transform-origin:center bottom;animation:bob 1.6s ease-in-out calc(var(--s)*1s) infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.wave{transform-origin:20% 90%;animation:wave 1s ease-in-out calc(var(--s)*1s) infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+.draw{stroke-dasharray:400;stroke-dashoffset:400;animation:draw .7s ease-out calc((var(--s) + var(--d,0))*1s) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.spin{transform-origin:center;animation:spin 6s linear calc(var(--s)*1s) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{transform-origin:center;animation:pulse 1.4s ease-in-out calc((var(--s) + var(--d,0))*1s) infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.scan{animation:scan 2.4s ease-in-out calc((var(--s) + var(--d,0))*1s) infinite alternate}
+@keyframes scan{from{transform:translateX(0)}to{transform:translateX(250px)}}
+.write{transform-origin:center;animation:write .5s ease-in-out calc(var(--s)*1s) infinite alternate}
+@keyframes write{from{transform:translate(0,0) rotate(0)}to{transform:translate(18px,4px) rotate(6deg)}}
+.flip{transform-origin:left center;animation:flip 1.6s ease-in-out calc((var(--s) + var(--d,0))*1s) infinite}
+@keyframes flip{0%{transform:scaleX(1)}50%{transform:scaleX(-1)}100%{transform:scaleX(-1)}}
+.turn{transform-origin:center;animation:turn 1s ease-in-out calc((var(--s) + var(--d,0))*1s) both}
+@keyframes turn{from{transform:rotate(0)}to{transform:rotate(90deg)}}
+.door{transform-origin:left center;animation:door 1.2s ease-in-out calc((var(--s) + var(--d,0))*1s) both}
+@keyframes door{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+.glow{opacity:0;animation:glow 1.2s ease-out calc((var(--s) + var(--d,0))*1s) forwards}
+@keyframes glow{to{opacity:1}}
+.float{animation:float 3s ease-in-out calc(var(--s)*1s) infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
+/* controls */
+#ctl{position:fixed;bottom:2.5vh;left:50%;transform:translateX(-50%);display:flex;gap:1vw;z-index:5;transition:opacity .4s}
+body.idle #ctl{opacity:0;pointer-events:none}
+#ctl button{min-height:max(28px,5vh);padding:0 max(10px,1.4vw);border-radius:10px;border:0;background:rgba(29,39,57,.85);color:#fff;font:700 max(11px,1.5vw) Cairo,Arial,sans-serif;cursor:pointer;white-space:nowrap}
+.render #ctl{display:none}
+</style>
+</head>
+<body>
+<div id="fit"><div id="stage">
+  <div class="deco" style="width:380px;height:380px;left:-150px;top:260px"></div>
+  <div class="deco" style="width:260px;height:260px;right:-90px;bottom:40px"></div>
+  <div class="top">
+    <img class="moeLogo" src="../moe-white.png" alt="وزارة التعليم">
+    <div class="hdr"><div>المملكة العربية السعودية</div><div class="s" id="hDept"></div></div>
+  </div>
+  <div class="topline"></div>
+  <div class="pill" id="pill">الاختبارات المركزية</div>
+  <div id="scenes"></div>
+  <div class="sig" id="sig"></div>
+  <div class="foot" id="foot">الاختبارات المركزية ١٤٤٨هـ</div>
+</div></div>
+<div id="ctl"><button id="bPlay">⏸ إيقاف</button><button id="bRe">↺ من البداية</button><button id="bFs">⛶ ملء الشاشة</button></div>
+<script>
+const Q=new URLSearchParams(location.search);
+const G=Q.get('g')==='f'?'f':'m',g=(m,f)=>G==='m'?m:f;
+const DEPT=Q.get('dept')||'',SCHOOL=Q.get('school')||'',P1=Q.get('p')||'',P2=Q.get('v')||'';
+
+document.getElementById('hDept').textContent=[DEPT,SCHOOL].filter(Boolean).join(' – ')||'منصة الاختبارات المركزية ١٤٤٨هـ';
+const sig=[];if(P1)sig.push('<span>'+g('مدير المدرسة','مديرة المدرسة')+': '+esc(P1)+'</span>');if(P2)sig.push('<span>'+g('الموجّه الطلابي','الموجّهة الطلابية')+': '+esc(P2)+'</span>');
+document.getElementById('sig').innerHTML=sig.join('');
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+/* ---------- illustration parts (viewBox 0 0 780 560) ---------- */
+const SK='#F1C7A1',TH='#FFFFFF',HAIR='#2b2522';
+const boy=(x,y,s=1,cls='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}">
+ <rect x="-34" y="40" width="68" height="120" rx="30" fill="${TH}" stroke="#d5dde3" stroke-width="3"/>
+ <rect x="-6" y="44" width="12" height="40" rx="5" fill="#e9eef2"/>
+ <circle cx="0" cy="10" r="32" fill="${SK}"/>
+ <path d="M-32 6 Q0 -40 32 6 Q22 -14 0 -16 Q-22 -14 -32 6Z" fill="${HAIR}"/>
+ <circle cx="-11" cy="12" r="3.6" fill="#2b2522"/><circle cx="11" cy="12" r="3.6" fill="#2b2522"/>
+ <path d="M-10 24 Q0 32 10 24" stroke="#a5523a" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+ <rect x="-28" y="156" width="20" height="16" rx="6" fill="#3a3f4a"/><rect x="8" y="156" width="20" height="16" rx="6" fill="#3a3f4a"/></g></g>`;
+const girl=(x,y,s=1,cls='')=>`<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}">
+ <path d="M-36 160 L-30 50 Q0 30 30 50 L36 160Z" fill="#2c3e66"/>
+ <rect x="-22" y="50" width="44" height="34" rx="8" fill="#ffffff"/>
+ <circle cx="0" cy="12" r="38" fill="#1f2430"/>
+ <circle cx="0" cy="14" r="26" fill="${SK}"/>
+ <circle cx="-9" cy="14" r="3.4" fill="#2b2522"/><circle cx="9" cy="14" r="3.4" fill="#2b2522"/>
+ <path d="M-8 25 Q0 32 8 25" stroke="#a5523a" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+ <rect x="-26" y="156" width="18" height="16" rx="6" fill="#3a3f4a"/><rect x="8" y="156" width="18" height="16" rx="6" fill="#3a3f4a"/></g></g>`;
+const man=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">
+ <rect x="-44" y="52" width="88" height="170" rx="34" fill="${TH}" stroke="#d5dde3" stroke-width="3"/>
+ <circle cx="0" cy="14" r="34" fill="${SK}"/>
+ <path d="M-40 4 Q0 -46 40 4 L50 70 Q36 40 30 10 L-30 10 Q-36 40 -50 70Z" fill="#fff" stroke="#e05a5a" stroke-width="5" stroke-dasharray="8 6"/>
+ <rect x="-36" y="-14" width="72" height="9" rx="4" fill="#222"/>
+ <path d="M-16 32 Q0 46 16 32 Q12 52 0 54 Q-12 52 -16 32Z" fill="#3b2f2a"/>
+ <circle cx="-11" cy="14" r="3.4" fill="#2b2522"/><circle cx="11" cy="14" r="3.4" fill="#2b2522"/></g>`;
+const woman=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">
+ <path d="M-46 222 L-38 56 Q0 30 38 56 L46 222Z" fill="#1f2430"/>
+ <circle cx="0" cy="14" r="40" fill="#1f2430"/><circle cx="0" cy="16" r="27" fill="${SK}"/>
+ <circle cx="-9" cy="16" r="3.2" fill="#2b2522"/><circle cx="9" cy="16" r="3.2" fill="#2b2522"/>
+ <path d="M-8 27 Q0 33 8 27" stroke="#a5523a" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+const book=(x,y,c='#3D7EB9',w=90,h=22)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${c}"/><rect x="${x+6}" y="${y+4}" width="${w-12}" height="${h-8}" rx="2" fill="#fff" opacity=".35"/>`;
+const ground=`<ellipse cx="390" cy="505" rx="300" ry="26" fill="#000" opacity=".06"/>`;
+const sparkle=(x,y,d)=>`<g class="pop" style="--d:${d}"><path d="M${x} ${y-16}L${x+5} ${y-5}L${x+16} ${y}L${x+5} ${y+5}L${x} ${y+16}L${x-5} ${y+5}L${x-16} ${y}L${x-5} ${y-5}Z" fill="#E0A526"/></g>`;
+const bubble=(x,y,r,txt,c,d)=>`<g class="pop" style="--d:${d}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x}" cy="${y}" r="${r-7}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>${txt.split('|').map((t,i,a)=>`<text x="${x}" y="${y+(i-(a.length-1)/2)*30+10}" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="26" fill="#fff">${t}</text>`).join('')}</g>`;
+
+const ART={
+ kids:()=>`${ground}<g class="slideR" style="--d:.2">${boy(300,250,1.35,'bob')}</g><g class="slideL" style="--d:.4">${girl(480,250,1.35,'bob')}</g>
+${sparkle(170,150,.9)}${sparkle(620,140,1.1)}${sparkle(650,330,1.3)}`,
+ badge:()=>`${ground}<g class="pop" style="--d:.2"><rect x="250" y="110" width="280" height="350" rx="24" fill="#fff" stroke="#bfe6da" stroke-width="5"/>
+   ${[0,1,2,3].map(i=>`<rect x="300" y="${170+i*62}" width="150" height="14" rx="7" fill="#dfe7ee"/><path class="draw" style="--d:${.7+i*.35}" d="M465 ${176+i*62} l14 14 l26 -30" stroke="#07A869" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}</g>
+   <g class="pop" style="--d:2.1"><g class="pulse" style="--d:2.7">${bubble(560,140,74,'الاختبارات|المركزية','#07A869',0)}</g></g>`,
+ schools:()=>`${ground}${[[170,'#3D7EB9','المتوسطة',.3],[440,'#07A869','الابتدائية',.7]].map(([x,c,t,d])=>`<g class="rise" style="--d:${d}"><rect x="${x}" y="230" width="190" height="260" rx="10" fill="#f3f6f8" stroke="#cfd8de" stroke-width="4"/><path d="M${x-14} 240 L${x+95} 160 L${x+204} 240Z" fill="${c}"/>${[0,1,2].map(r=>[0,1,2].map(k=>`<rect x="${x+24+k*54}" y="${270+r*62}" width="34" height="38" rx="5" fill="#bcd8f0"/>`).join('')).join('')}<rect x="${x+75}" y="420" width="40" height="70" rx="6" fill="#8a6a4a"/></g><g class="pop" style="--d:${d+.7}"><rect x="${x+20}" y="182" width="150" height="40" rx="20" fill="#fff" stroke="${c}" stroke-width="3"/><text x="${x+95}" y="211" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="24" fill="${c}">${t}</text></g>`).join('')}
+   <g class="pop" style="--d:1.6"><g class="float"><circle cx="650" cy="130" r="48" fill="#E0A526"/><path d="M628 130 l16 16 l30 -34" stroke="#fff" stroke-width="10" fill="none" stroke-linecap="round"/></g></g>`,
+ grades:()=>`${[['الثالث|الابتدائي','#07A869',115,.3],['السادس|الابتدائي','#0DA9A6',315,.6],['الثالث|المتوسط','#3D7EB9',515,.9]].map(([t,c,x,d])=>`<g class="pop" style="--d:${d}"><g class="float"><rect x="${x-90}" y="160" width="180" height="230" rx="30" fill="${c}"/><circle cx="${x}" cy="225" r="38" fill="#fff" opacity=".25"/><path d="M${x-24} 215 L${x} 200 L${x+24} 215 L${x} 230Z M${x-14} 222 v16 q14 10 28 0 v-16" fill="#fff"/>${t.split('|').map((s,i)=>`<text x="${x}" y="${300+i*40}" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="30" fill="#fff">${s}</text>`).join('')}</g></g>`).join('')}`,
+ reader:()=>`${ground}<rect x="170" y="360" width="440" height="22" rx="8" fill="#b98a5e"/><rect x="200" y="382" width="18" height="120" fill="#9c7350"/><rect x="560" y="382" width="18" height="120" fill="#9c7350"/>
+   <g class="slideR" style="--d:.2">${boy(390,180,1.35)}</g>
+   <g class="pop" style="--d:.5"><path d="M300 340 Q390 310 480 340 L480 362 Q390 336 300 362Z" fill="#fff" stroke="#c9d3da" stroke-width="3"/><path class="flip" style="--d:1" d="M390 326 Q435 318 478 340 L478 360 Q435 340 390 348Z" fill="#eef3f6"/></g>
+   ${book(180,316,'#07A869',100,22)}${book(186,294,'#E0A526',90,22)}${book(500,316,'#3D7EB9',100,22)}${book(506,294,'#C0504D',90,22)}
+   ${bubble(640,140,64,'فهم|المهارات','#07A869',1.2)}${bubble(150,150,58,'مستوى|التحصيل','#0DA9A6',1.6)}`,
+ scan:()=>`<rect x="130" y="440" width="520" height="6" rx="3" fill="#9aa8b4"/>${[[170,120,'#0DA9A6'],[250,200,'#3D7EB9'],[330,90,'#C0504D'],[410,240,'#07A869'],[490,170,'#E0A526'],[570,260,'#07A869']].map(([x,h,c],i)=>`<rect class="rise" style="--d:${.2+i*.15}" x="${x}" y="${440-h}" width="54" height="${h}" rx="8" fill="${c}"/>`).join('')}
+   <g class="pop" style="--d:1.3"><g class="scan" style="--d:1.6"><circle cx="230" cy="190" r="62" fill="#fff" fill-opacity=".35" stroke="#15445A" stroke-width="12"/><rect x="268" y="232" width="22" height="84" rx="10" fill="#15445A" transform="rotate(-40 279 274)"/></g></g>`,
+ bookOpen:()=>`${ground}<g class="pop" style="--d:.2"><path d="M140 170 Q270 120 390 170 L390 450 Q270 400 140 450Z" fill="#fff" stroke="#3D7EB9" stroke-width="6"/><path d="M640 170 Q510 120 390 170 L390 450 Q510 400 640 450Z" fill="#fff" stroke="#3D7EB9" stroke-width="6"/>
+   ${[0,1,2,3,4].map(i=>`<rect x="180" y="${200+i*42}" width="${170-i*6}" height="12" rx="6" fill="#d6e2ee"/><rect x="430" y="${200+i*42}" width="${170-i*6}" height="12" rx="6" fill="#d6e2ee"/>`).join('')}
+   <path class="flip" style="--d:1" d="M390 170 Q510 120 640 170 L640 450 Q510 400 390 450Z" fill="#eef4fb" stroke="#3D7EB9" stroke-width="4" opacity=".9"/></g>
+   <g class="pop" style="--d:1.4"><rect x="300" y="70" width="180" height="58" rx="29" fill="#3D7EB9"/><text x="390" y="110" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="28" fill="#fff">المنهج كاملًا</text></g>`,
+ teacher:()=>`${ground}<g class="pop" style="--d:.2"><rect x="230" y="90" width="440" height="270" rx="16" fill="#f7fafb" stroke="#9aa8b4" stroke-width="8"/><rect x="270" y="130" width="360" height="54" rx="10" fill="#3D7EB9"/><text x="450" y="168" text-anchor="middle" font-family="Cairo" font-weight="800" font-size="30" fill="#fff">${g('دعم كل طالب','دعم كل طالبة')}</text>
+   ${[0,1,2].map(i=>`<path class="draw" style="--d:${.8+i*.4}" d="M300 ${225+i*40} H${600-i*60}" stroke="#07A869" stroke-width="12" stroke-linecap="round"/>`).join('')}<rect x="290" y="360" width="12" height="130" fill="#9aa8b4"/><rect x="600" y="360" width="12" height="130" fill="#9aa8b4"/></g>
+   <g class="slideR" style="--d:.4">${G==='m'?man(150,240,1.15):woman(150,240,1.15)}</g>`,
+ family:()=>`${ground}<g class="slideR" style="--d:.2">${man(230,190,1.2)}</g><g class="slideL" style="--d:.35">${woman(520,195,1.2)}</g><g class="pop" style="--d:.6">${G==='m'?boy(380,300,1):girl(380,300,1)}</g>
+   <g class="pop" style="--d:1.2"><g class="pulse" style="--d:1.8"><path d="M640 120 c-20 -34 -76 -20 -66 22 c6 26 66 62 66 62 s60 -36 66 -62 c10 -42 -46 -56 -66 -22z" fill="#C0504D"/></g></g>${bubble(110,140,62,'تعزيز|الثقة','#07A869',1.6)}`,
+ key:()=>`${ground}<g class="pop" style="--d:.2"><rect x="250" y="120" width="290" height="350" rx="30" fill="#3D7EB9"/><circle cx="395" cy="250" r="36" fill="#15445A"/><path d="M380 270 h30 l14 90 h-58z" fill="#15445A"/></g>
+   <g class="slideL" style="--d:.8"><g transform="translate(395 250)"><g class="turn" style="--d:1.8"><circle cx="-210" cy="0" r="54" fill="none" stroke="#E0A526" stroke-width="22"/><rect x="-160" y="-11" width="160" height="22" rx="8" fill="#E0A526"/><rect x="-50" y="8" width="16" height="30" rx="4" fill="#E0A526"/><rect x="-86" y="8" width="16" height="22" rx="4" fill="#E0A526"/></g></g></g>
+   ${sparkle(600,150,2.5)}${sparkle(160,420,2.7)}${sparkle(620,400,2.9)}`,
+ door:()=>`${ground}<g class="glow" style="--d:1.2">${[0,1,2,3,4,5,6].map(i=>`<rect x="386" y="70" width="10" height="150" rx="5" fill="#E0A526" opacity=".55" transform="rotate(${-60+i*20} 391 300)"/>`).join('')}</g>
+   <rect x="290" y="150" width="200" height="320" rx="14" fill="#fff6d8"/><rect x="280" y="140" width="220" height="340" rx="18" fill="none" stroke="#15445A" stroke-width="12"/>
+   <g class="door" style="--d:.8"><rect x="290" y="150" width="200" height="320" rx="10" fill="#07A869"/><circle cx="460" cy="320" r="12" fill="#E0A526"/></g>
+   <g class="pop" style="--d:1.9"><g class="float"><path d="M600 300 l40 -150 l40 150 l-40 -30z" fill="#3D7EB9"/><circle cx="640" cy="220" r="14" fill="#fff"/><path d="M620 300 l20 50 l20 -50z" fill="#E0A526"/></g></g>`,
+ trophy:()=>`${ground}<g class="pop" style="--d:.2"><path d="M300 140 h180 v70 q0 90 -90 100 q-90 -10 -90 -100z" fill="#E0A526"/><path d="M300 160 q-70 0 -60 50 q10 40 70 50" fill="none" stroke="#E0A526" stroke-width="16"/><path d="M480 160 q70 0 60 50 q-10 40 -70 50" fill="none" stroke="#E0A526" stroke-width="16"/><rect x="370" y="305" width="40" height="70" fill="#c88f15"/><rect x="320" y="375" width="140" height="40" rx="10" fill="#15445A"/></g>
+   <g class="pop" style="--d:.8"><g class="spin"><path d="M390 190 l12 26 l28 3 l-21 19 l6 28 l-25 -14 l-25 14 l6 -28 l-21 -19 l28 -3z" fill="#fff"/></g></g>${sparkle(200,160,1.2)}${sparkle(590,150,1.4)}${sparkle(610,380,1.6)}${sparkle(170,380,1.8)}`,
+};
+
+/* ---------- script ---------- */
+const S=[
+ {big:'الاختبارات المركزية',sub:'١٤٤٨هـ',dur:5},
+ {t:'تعمل وزارة التعليم على تطوير *مهارات* '+'الطلاب والطالبات',a:'kids'},
+ {t:'ورفع مستواهم الدراسي من خلال *الاختبارات المركزية*',a:'badge'},
+ {t:'تُطبَّق في المدارس *الابتدائية* *والمتوسطة*',a:'schools'},
+ {t:'للصف الثالث والسادس الابتدائي *والثالث* *المتوسط*',a:'grades'},
+ {t:'تهدف إلى معرفة مستوى فهم الطلبة *للمهارات* *الأساسية*',a:'reader'},
+ {t:'وتحديد الجوانب التي تحتاج إلى *تحسين* *وتطوير*',a:'scan'},
+ {t:'وتغطي المنهج الدراسي كاملًا بطريقة *واضحة* *وعادلة*',a:'bookOpen'},
+ {t:g('ومن خلالها يقدّم المعلمون *الدعم* *المناسب* لكل طالب','ومن خلالها تقدّم المعلمات *الدعم* *المناسب* لكل طالبة'),a:'teacher'},
+ {t:'ومشاركة الأسرة تعزّز *الثقة* وتدعم *النجاح*',a:'family'},
+ {t:'الاجتهاد والاستعداد الجيد هما *مفتاح* *النجاح*',a:'key'},
+ {t:'الاختبارات وسيلة للتميّز وفتح *أبواب* *المستقبل*',a:'door'},
+ {t:'نؤمن *بقدراتكم* ونتطلّع إلى *تميّزكم*',a:'trophy'},
+ {big:g('فأنتم مستقبل الوطن وأمله','فأنتنّ مستقبل الوطن وأمله'),sub:'بالتوفيق للجميع',dur:6},
+];
+const DEF=5.2;let t0=0;
+const html=S.map(sc=>{const dur=sc.dur||DEF,s=t0;t0+=dur;
+  if(sc.big)return `<div class="scene" style="--s:${s};--dur:${dur}s"><div class="full"><div class="big">${sc.big}</div><div class="sub">${sc.sub}</div></div></div>`;
+  const words=sc.t.split(' ');let d=.35;
+  const txt=words.map(w=>{const hl=w.startsWith('*');w=w.replace(/\*/g,'');const o=`<span class="w${hl?' hl':''}" style="--d:${d.toFixed(2)}">${w}</span>`;d+=.16;return o}).join(' ');
+  return `<div class="scene" style="--s:${s};--dur:${dur}s"><div class="card"><svg viewBox="0 0 780 560" preserveAspectRatio="xMidYMid meet">${ART[sc.a]()}</svg></div><div class="txt"><div>${txt}</div></div></div>`}).join('');
+document.getElementById('scenes').innerHTML=html;
+const TOTAL=t0;window.TOTAL=TOTAL;
+// pill hides on title scenes
+const pill=document.getElementById('pill');
+pill.animate([{opacity:0},{opacity:0,offset:.999},{opacity:1}],{duration:S[0].dur*1000,fill:'both'});
+pill.animate([{opacity:1},{opacity:0}],{duration:400,delay:(TOTAL-S[S.length-1].dur)*1000,fill:'forwards'});
+
+/* ---------- fit & controls ---------- */
+const fit=document.getElementById('fit');
+function rs(){const k=Math.min(innerWidth/1920,innerHeight/1080);fit.style.transform=`scale(${k})`}
+addEventListener('resize',rs);rs();
+const all=()=>document.getAnimations();
+window.seek=t=>{all().forEach(a=>{a.pause();a.currentTime=t*1000})};
+let playing=true,start=performance.now();
+function loop(){if(playing){const t=(performance.now()-start)/1000;if(t>=TOTAL+1){start=performance.now();seek(0);all().forEach(a=>a.play())}}requestAnimationFrame(loop)}
+if(Q.get('render')){document.body.classList.add('render');seek(0)}else{seek(0);all().forEach(a=>a.play());requestAnimationFrame(loop)}
+const bP=document.getElementById('bPlay');
+bP.onclick=()=>{playing=!playing;if(playing){const cur=(all()[0]&&all()[0].currentTime||0);start=performance.now()-cur;all().forEach(a=>a.play());bP.textContent='⏸ إيقاف'}else{all().forEach(a=>a.pause());bP.textContent='▶ تشغيل'}};
+document.getElementById('bRe').onclick=()=>{seek(0);start=performance.now();playing=true;all().forEach(a=>a.play());bP.textContent='⏸ إيقاف'};
+let idT;const wake=()=>{document.body.classList.remove('idle');clearTimeout(idT);idT=setTimeout(()=>document.body.classList.add('idle'),2500)};['pointermove','pointerdown','touchstart','keydown'].forEach(ev=>addEventListener(ev,wake,{passive:true}));wake();
+document.getElementById('bFs').onclick=()=>{const e=document.documentElement;(e.requestFullscreen||e.webkitRequestFullscreen||function(){}).call(e)};
+</script>
+</body>
+</html>
