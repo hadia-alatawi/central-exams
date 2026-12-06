@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>منصة الاختبارات المركزية ١٤٤٨هـ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مدرسي رسمي دافئ، واضح للطالب ولولي الأمر
+   IDEA: مطبوعات لوحة إعلانات المدرسة — ورقة رسمية بديباجة وزارية وختم
+   PICTURE: معرض بطاقات إنفوجرافيك حيّة تتغير ديباجتها فورًا
+   COLOUR/TYPE: لون مهيمن قابل للاختيار + مساند فاتح + لمسة حادة؛ Cairo للعناوين وTajawal للنص
+   LAYOUT: لوحة إعدادات أعلى الصفحة ثم شبكة بطاقات تتراصّ على الجوال */
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#14161c);--ink:light-dark(#1b1d22,#eceae4);--mut:light-dark(#5d6068,#a9abb2);--pan:light-dark(#fff,#1e2128);--ln:light-dark(#dcd6c8,#343843);--pri:light-dark(#15445A,#07A869);--moeG:#07A869;--moeN:#15445A;--moeB:#3D7EB9;--moeT:#0DA9A6}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Tajawal,"Segoe UI",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Cairo,Tajawal,sans-serif;margin:0;text-wrap:balance}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:#15445A;color:#fff;border-bottom:6px solid #07A869;box-shadow:inset 0 -12px 0 -6px #0DA9A6}
+.moeline{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:700;font-size:15px;opacity:.95}
+.hlogo{height:64px;width:auto;display:block}
+.moeline .dots{display:inline-flex;gap:4px}.moeline .dots i{width:12px;height:12px;border-radius:3px;display:block}
+.moebadge{display:inline-block;background:#07A869;color:#fff;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700}
+.top .wrap{display:grid;gap:10px}
+.top h1{font-size:clamp(28px,4.4vw,46px);line-height:1.1;color:#fff}
+.top p{margin:0;max-width:62ch;opacity:.92;font-size:17px}
+</style>
+<header class="band top"><div class="wrap">
+  <div class="moeline"><img class="hlogo" src="moe-white.png" alt="وزارة التعليم"><span>المملكة العربية السعودية</span><span class="moebadge">وفق دليل الهوية البصرية لوزارة التعليم – الإصدار الثالث ٢٠٢٥</span></div>
+  <h1>منصة الاختبارات المركزية ١٤٤٨هـ</h1>
+  <p>اكتبي بيانات مدرستك مرة واحدة فتظهر على كل البطاقات. اختاري بنين أو بنات والمرحلة واللون، وانقري على أي نص داخل البطاقة لتعديله، ثم احفظيها صورة أو انسخي نصها.</p>
+  <p class="byline">إعداد وتصميم: <b>أ. هديه العطوي</b> · المتوسطة الثامنة والعشرون – تعليم تبوك</p>
+  <div class="acts">
+    <button id="openSet">الإعدادات</button>
+    <button id="printNow">طباعة</button>
+    <button id="wordNow">تنزيل Word</button>
+    <button id="pptNow">تنزيل PowerPoint</button>
+    <button id="backup">نسخة احتياطية</button>
+    <label class="abtn">استعادة نسخة<input type="file" id="restore" accept=".json,application/json" hidden></label>
+    <span class="saved" id="saveSt" role="status">حفظ تلقائي مفعّل</span>
+    <span class="saved" id="verSt">الإصدار 32</span>
+  </div>
+</div></header>
+<style>
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.acts button,.abtn{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.55);background:rgba(255,255,255,.12);color:#fff;font-weight:700;display:inline-flex;align-items:center;cursor:pointer}
+.acts #openSet{background:#fff;color:#15445A;border-color:#fff}
+.saved{font-size:14px;opacity:.9;padding-inline-start:6px}
+#settings{position:fixed;inset:0;z-index:8;overflow:auto;display:none;border:0}
+#settings.on{display:block}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.shead h2{font-size:28px}
+</style>
+
+<style>
+.panel{background:var(--pan);border-bottom:1px solid var(--ln)}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 18px}
+.f label{display:block;font-weight:700;font-size:14px;margin-bottom:4px}
+.f input{width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:18px 28px;margin-top:18px;align-items:flex-end}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.seg button{min-height:44px;padding:0 18px;border:0;background:transparent;color:var(--ink);font-weight:700}
+.seg button[aria-pressed=true]{background:var(--pri);color:#fff}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{width:44px;height:44px;border-radius:50%;border:3px solid transparent;box-shadow:0 0 0 1px var(--ln)}
+.sw button[aria-pressed=true]{border-color:var(--ink)}
+.logo-row{display:flex;gap:8px;flex-wrap:wrap}
+.up{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:10px;background:var(--pri);color:#fff;font-weight:700;cursor:pointer;border:0}
+.up.ghost{background:transparent;color:var(--ink);border:1px solid var(--ln)}
+.chk{display:flex;gap:8px;align-items:center;min-height:44px;font-weight:700}
+.chk input{width:20px;height:20px}
+.lbl{font-size:14px;font-weight:700;margin-bottom:4px;display:block}
+.note{font-size:14px;color:var(--mut);margin:14px 0 0}
+</style>
+<section class="band panel" id="settings" role="dialog" aria-modal="true" aria-label="الإعدادات"><div class="wrap">
+  <div class="shead"><h2>الإعدادات</h2><div class="logo-row"><button type="button" class="up home" id="setHome"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" style="margin-inline-end:6px"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="currentColor"/></svg>الرئيسية</button><button type="button" class="up ghost" id="resetTxt">استعادة النصوص الافتراضية</button><button type="button" class="up" id="setClose">حفظ وإغلاق</button></div></div>
+  <div class="form">
+    <div class="f"><label for="dept">إدارة التعليم</label><input id="dept"></div>
+    <div class="f"><label for="school">اسم المدرسة</label><input id="school"></div>
+    <div class="f"><label for="principal">اسم قائد/ة المدرسة</label><input id="principal"></div>
+    <div class="f"><label for="year">العام الدراسي</label><input id="year"></div>
+    <div class="f"><label for="term">الفصل / الفترة الدراسية</label><input id="term"></div>
+    <div class="f"><label for="credit">سطر الإعداد والتصميم</label><input id="credit" placeholder="مثال: إعداد وتصميم: أ. …"></div>
+  </div>
+  <div class="row">
+    <div><span class="lbl">المدرسة</span><div class="seg" id="gSeg"><button data-v="m">بنين</button><button data-v="f">بنات</button></div></div>
+    <div><span class="lbl">المرحلة</span><div class="seg" id="sSeg"><button data-v="p">ابتدائية</button><button data-v="i">متوسطة</button></div></div>
+    <div><span class="lbl">لون الإنفوجرافيك</span><div class="sw" id="pal"></div></div>
+    <div><span class="lbl">تصميم البطاقات</span><select class="dsel" id="des" aria-label="تصميم البطاقات"></select></div>
+    <label class="chk"><input type="checkbox" id="offHd">ديباجة رسمية (البسملة والرقم والتاريخ والمرفقات)</label>
+    <label class="chk"><input type="checkbox" id="showCredit">إظهار سطر الإعداد</label>
+  </div>
+  <div class="row">
+    <div><span class="lbl">شعار الديباجة (الافتراضي: شعار وزارة التعليم)</span><div class="logo-row"><label class="up">رفع ملف الشعار<input type="file" id="logoIn" accept="image/*" hidden></label><button type="button" class="up ghost" id="logoDel">إزالة الشعار</button></div></div>
+    <div><span class="lbl">اتجاه ورقة الطباعة</span><div class="seg" id="oSeg"><button data-v="p">A4 طولي</button><button data-v="l">A4 عرضي</button></div></div>
+    <div><span class="lbl">الأرقام</span><div class="seg" id="dSeg"><button data-v="ar">عربية ١٢٣</button><button data-v="en">123</button></div></div>
+    <label class="chk"><input type="checkbox" id="fitOne">ملاءمة كل بطاقة في صفحة واحدة</label>
+  </div>
+  <div class="row" style="border-top:1px solid var(--ln);padding-top:16px">
+    <div><span class="lbl">البيانات</span><div class="logo-row"><button type="button" class="up ghost" id="wipe" style="color:#b3261e;border-color:#b3261e">حذف كل البيانات</button></div></div>
+    <p class="note" style="margin:0;flex:1 1 260px">الحفظ تلقائي مع كل تعديل على هذا الجهاز. لنقل عملك إلى جهاز آخر استخدمي «نسخة احتياطية» ثم «استعادة نسخة».</p>
+  </div>
+  <p class="note">لونا «هوية وزارة التعليم» (أول دائرتين) مأخوذان من دليل الهوية الرسمي: الكحلي ‎#15445A والأخضر ‎#07A869 والأزرق ‎#3D7EB9 والتركواز ‎#0DA9A6، ويُستخدم معهما خط Arial البديل المعتمد. للشعار: حمّلي الملف الرسمي من صفحة هوية الوزارة، ويفضّل النسخة البيضاء لأن الديباجة داكنة، دون تمديد أو تغيير ألوانه.</p>
+  <p class="note">تغيير «بنين/بنات» أو المرحلة يعيد صياغة النصوص بالمخاطبة المناسبة، وتُحفظ تعديلاتك على البطاقات تلقائيًا لكل خيار على حدة. الديباجة واللون يتغيران دون المساس بتعديلاتك.</p>
+</div></section>
+
+<style>
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button,.add{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);font-weight:700}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.add{background:var(--pri);color:#fff;border-color:var(--pri)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:28px;align-items:start}
+.cell{display:grid;gap:10px}
+.cell[hidden]{display:none!important}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.tools button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);font-weight:700;font-size:15px}
+.tools .del{color:#b3261e}
+.count{color:var(--mut);font-size:15px}
+</style>
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--ln);display:flex;gap:6px;padding:10px max(5vw,16px);overflow-x:auto}
+.tabs button{flex:none;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);font-weight:800;font-family:Cairo,Tajawal,sans-serif}
+.tabs .homeb{display:inline-flex;align-items:center;gap:6px;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.up.home{background:var(--ink);color:var(--bg)}
+.tabs button[aria-selected=true]{background:var(--pri);border-color:var(--pri);color:#fff}
+#planDoc{display:grid;gap:12px;justify-items:center}
+#planDoc .cell{width:100%;max-width:980px}
+.pintro{max-width:980px;margin:0 auto 18px;color:var(--mut)}
+.pt3{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.5}
+.pt3 th{background:var(--a);color:#fff;padding:8px;font-weight:700}
+.pt3 td{padding:8px;border:1px solid var(--b);vertical-align:top}
+.pt3 td:first-child{text-align:center;font-weight:700;color:var(--a);width:34px}
+.pt3 tr.ph td{background:var(--c);color:#fff;font-weight:800;font-family:Cairo,Tajawal,sans-serif;text-align:right}
+.card.moe .pt3 tr.ph td{font-family:Arial,sans-serif}
+.sgn{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-top:18px;text-align:center;font-weight:700;color:var(--a)}
+.sgn div{border-top:2px dotted var(--a);padding-top:8px}
+.shot .scroll{overflow:visible}
+.byline{font-size:14px!important;opacity:.85;margin-top:6px!important;border-top:1px solid rgba(255,255,255,.18);padding-top:8px;display:inline-block}
+.byline b{color:#7fd8b1}
+.sitefoot{background:#15445A;color:#e8ecf2;border-top:6px solid #07A869;margin-top:28px;padding:18px 0 22px;text-align:center}
+.sitefoot .wrap{display:flex;flex-direction:column;gap:4px;align-items:center;font-size:14px}
+.sitefoot b{font-size:16px}
+.sitefoot span{font-size:14px;white-space:normal;max-width:92vw}
+.sitefoot .fsub{font-size:13px;opacity:.85}
+@media print{.sitefoot,.byline{display:none!important}}
+.addrow{min-height:44px;padding:0 16px;border-radius:10px;border:1px dashed var(--pri);background:transparent;color:var(--pri);font-weight:700}
+</style>
+<nav class="tabs" role="tablist" aria-label="أقسام الصفحة"><button id="goHome" class="homeb" aria-label="الرئيسية"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M3 11.5L12 4l9 7.5V20a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" fill="currentColor"/></svg>الرئيسية</button><button role="tab" data-t="cards">إنفوجرافيك ونشرات ورسائل</button><button role="tab" data-t="plan">خطة الاختبارات المركزية</button><button role="tab" data-t="exam">جدول الاختبارات النهائية</button><button role="tab" data-t="log">سجل الاختبارات 1448هـ</button><button role="tab" data-t="media">عروض وفيديوهات</button><button role="tab" data-t="set">الإعدادات والهوية</button></nav>
+<main class="band" id="vCards"><div class="wrap">
+  <div class="bar">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;width:100%"><span class="lbl" style="margin:0">الصياغة:</span><div class="seg" id="gSeg2"><button data-v="m">للبنين</button><button data-v="f">للبنات</button></div><span class="count">تتغيّر كل البطاقات والنشرات والرسائل بصيغة المذكر أو المؤنث.</span></div>
+    <details class="looks"><summary>🎨 الألوان والتصاميم <span class="count">(اضغطي للفتح)</span></summary>
+      <div class="lkrow"><span class="lbl">اللون العام</span><div class="sw" id="pal2"></div></div>
+      <div class="lkrow cuRow"><span class="lbl">لونك الخاص</span><label>اللون الأساسي <input type="color" id="cuA"></label><label>لون التمييز <input type="color" id="cuC"></label></div>
+      <div class="lkrow"><span class="lbl">التصميم العام</span><select class="dsel" id="des2" aria-label="التصميم العام"></select></div>
+      <div class="lkrow"><span class="lbl">الأيقونات</span><select class="dsel" id="icSt" aria-label="الأيقونات"><option value="n">عادية</option><option value="sm">صغيرة</option><option value="ln">خطّية بلا خلفية</option><option value="none">بدون أيقونات</option></select></div>
+      <div class="lkrow"><button class="add" id="lkRand" type="button">تنويع تلقائي للبطاقات الظاهرة</button><button class="add ghostb" id="lkReset" type="button" hidden>توحيد كل البطاقات</button></div>
+      <p class="count">لتلوين بطاقة واحدة: اضغطي «🎨 لون وتصميم البطاقة» تحتها. أول لونين هما ألوان هوية وزارة التعليم.</p>
+    </details>
+    <div class="filters" id="chips">
+      <label><span>١ الفئة المستهدفة</span><select id="fAud"><option value="all">الكل</option><option value="st">الطلاب والطالبات</option><option value="pa">أولياء الأمور</option><option value="sc">المدرسة والمعلمون</option></select></label>
+      <label><span>٢ نوع المحتوى</span><select id="fType"><option value="all">الكل</option><option value="inf">إنفوجرافيك</option><option value="nsh">نشرات</option><option value="msg">رسائل</option><option value="frm">نماذج وتقارير</option><option value="moe">من مصادر الوزارة</option></select></label>
+      <label class="wide"><span>٣ اختيار بطاقة واحدة (اختياري)</span><select id="fCard"><option value="">عرض كل البطاقات المطابقة</option></select></label>
+      <button type="button" id="fReset" class="fReset">مسح الاختيار</button>
+    </div>
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="count" id="count"></span><button class="add" id="wordAll" style="background:#2b579a;border-color:#2b579a">تنزيل الكل Word</button><button class="add" id="pptAll" style="background:#c43e1c;border-color:#c43e1c">تنزيل الكل PowerPoint</button><button class="add" id="pdfAll" style="background:var(--ink);border-color:var(--ink);color:var(--bg)">طباعة الكل PDF</button><button class="add" id="addBtn">＋ بطاقة جديدة</button></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></main>
+<section class="band" id="vPlan" hidden><div class="wrap">
+  <p class="pintro">خطة تنفيذية للمدرسة مبنية على إطار الاختبارات المركزية ومهام لجنة التحصيل الدراسي: الأهداف، فريق العمل، الإجراءات قبل الاختبار وأثناءه وبعده، وجدول التطبيق والتوقيعات. الديباجة واللون تتبعان إعداداتك أعلاه، وكل خانة قابلة للتعديل بالنقر عليها.</p>
+  <div id="planDoc"></div>
+</div></section>
+<style>
+.xh{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-end;margin-bottom:14px}
+.xh h2{font-size:clamp(24px,3.4vw,34px);color:var(--pri)}
+.xh p{margin:4px 0 0;color:var(--mut);max-width:70ch}
+.xbtns{display:flex;gap:8px;flex-wrap:wrap}
+.xbtns button{min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);font-weight:700}
+.xbtns .w{background:#2b579a;border-color:#2b579a;color:#fff}
+.xpane{background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:clamp(12px,3vw,22px);margin-bottom:22px}
+.xf{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px 14px;margin-bottom:12px}
+.xf label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.xpane input{width:100%;min-height:40px;padding:6px 10px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit;font-size:16px}
+.xs{overflow-x:auto}
+.xt{border-collapse:collapse;min-width:100%}
+.xt th{background:var(--pri);color:#fff;padding:6px;font-size:14px;white-space:nowrap}
+.xt th input{background:rgba(255,255,255,.15);color:#fff;border-color:rgba(255,255,255,.4);min-width:110px}
+.xt td{padding:4px;border-bottom:1px solid var(--ln)}
+.xt td:first-child{text-align:center;color:var(--mut);width:30px}
+.xx{min-width:40px;min-height:40px;border:0;border-radius:9px;background:transparent;color:#b3261e;font-size:16px}
+.xt th .xx{color:#fff}
+.xa{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.xa button{min-height:44px;padding:0 16px;border-radius:10px;border:1px dashed var(--pri);background:transparent;color:var(--pri);font-weight:700}
+#examPrev{max-width:1100px;margin-inline:auto}
+</style>
+<section class="band" id="vExam" hidden><div class="wrap">
+  <div class="xh"><div><h2>جدول الاختبارات النهائية للمدرسة</h2><p>عبّئي الجدول من هنا، وتظهر المعاينة الجاهزة للطباعة أسفله مباشرة بالديباجة والتواقيع. اكتبي المواد والتواريخ حسب جدول مدرستك وإدارة التعليم التابعة لها.</p></div>
+   <div class="xbtns"><button class="w" id="xWord">تنزيل Word</button><button id="xPpt" style="background:#c43e1c;border-color:#c43e1c;color:#fff">PowerPoint</button><button id="xPdf">طباعة PDF</button></div></div>
+  <div class="xpane" id="examBox"></div>
+  <div id="examPrev"></div>
+</div></section>
+<section class="band" id="vMedia" hidden><div class="wrap">
+  <div class="mhead"><h2>عروض تقديمية وفيديوهات توعوية</h2><p class="count" id="mNote"></p></div>
+  <div class="mgrid" id="mGrid"></div>
+  <p class="mtip" id="mTip"></p>
+</div></section>
+<section class="band" id="vLog" hidden><div class="wrap" id="logRoot"></div></section>
+<div id="logOut" aria-hidden="true" style="position:absolute;left:-12000px;top:0;width:794px"></div>
+
+<style>
+/* البطاقة نفسها: فاتحة دائمًا لتصلح للطباعة والمشاركة */
+.card{--a:#0f6e5c;--b:#e8f4f0;--c:#f2a922;position:relative;overflow:hidden;background:#fff;color:#1d1f24;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.08),0 12px 32px -14px rgba(0,0,0,.28);font-family:Tajawal,Tahoma,sans-serif;font-size:15.5px;line-height:1.65}
+.hd{background:var(--a);color:#fff;padding:16px 20px 14px;display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;font-size:12.5px;line-height:1.55;font-weight:700}
+.hd .r div:first-child{opacity:.85}
+.hd .l{text-align:left}
+.seal{width:54px;height:54px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(255,255,255,.25)}
+.seal svg{width:30px;height:30px;color:var(--a)}
+.mid{display:flex;flex-direction:column;align-items:center;gap:4px}
+.bs{font-size:12px;white-space:nowrap}
+.h3{font-size:17px;color:var(--a);margin:14px 0 6px;text-decoration:underline;text-decoration-color:var(--c);text-underline-offset:6px}
+.pt2 td:first-child{width:34px;font-weight:700;color:var(--a)}
+.pt2 td:last-child{text-align:right}
+.seal.img{width:auto;height:auto;background:transparent;box-shadow:none;border-radius:0}
+.seal img{display:block;height:60px;width:auto;max-width:130px}
+.seal.moe img{height:74px;max-width:110px}
+.seal.moe .lc{display:none}
+.card:not(.moe) .seal.moe{background:#fff;border-radius:14px;padding:6px 10px;box-shadow:none}
+.card:not(.moe) .seal.moe .lc{display:block}.card:not(.moe) .seal.moe .lw{display:none}
+.card:not(.moe) .seal.moe img{height:58px}
+.card.d-sf .seal.moe .lc,.card.d-sd .seal.moe .lc,.card.d-mn .seal.moe .lc{display:block}
+.card.d-sf .seal.moe .lw,.card.d-sd .seal.moe .lw,.card.d-mn .seal.moe .lw{display:none}
+.card.d-sf .seal.moe,.card.d-sd .seal.moe,.card.d-mn .seal.moe{box-shadow:none}
+.card.moe,.card.moe h2,.card.moe .tile b,.card.moe .st b,.card.moe .qa b{font-family:"Helvetica Neue W23 for SKY",Arial,sans-serif}
+.card.moe h2{font-weight:700}
+.ti{position:relative;padding:22px 22px 6px;display:flex;gap:14px;align-items:center}
+.ic{flex:none;width:58px;height:58px;border-radius:16px;background:var(--c);display:grid;place-items:center;color:#fff}
+.ic svg{width:32px;height:32px}
+.ic{cursor:pointer}
+.ic .emo{font-size:30px;line-height:1}
+.ic .ictx{font-size:22px;font-weight:900;line-height:1}
+.ic.noic{display:none!important}
+body[data-ic="none"] .card .ic{display:none!important}
+body[data-ic="sm"] .card .ic{width:40px!important;height:40px!important;box-shadow:none!important}
+body[data-ic="sm"] .card .ic svg{width:22px;height:22px}
+body[data-ic="sm"] .card .ic .emo{font-size:20px}
+body[data-ic="ln"] .card .ic{background:transparent!important;color:var(--a)!important;box-shadow:none!important;border:2px solid var(--b)}
+.icgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(40px,1fr));gap:6px;margin-bottom:8px}
+.icgrid button{height:40px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);display:grid;place-items:center;font-size:20px}
+.icgrid button svg{width:22px;height:22px}
+.ictools{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.ictools input{flex:1;min-width:120px;min-height:40px;border-radius:10px;border:1px solid var(--ln);padding:0 10px;font:inherit;background:var(--bg);color:var(--ink)}
+.ictools button{min-height:40px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--ink);font-weight:700;padding:0 10px}
+.ti h2{font-size:25px;line-height:1.2;color:var(--a)}
+.tag{display:inline-block;font-size:12.5px;font-weight:700;background:var(--b);color:var(--a);border-radius:999px;padding:2px 12px;margin-bottom:4px}
+.bd{position:relative;padding:8px 22px 22px}
+.lead{margin:6px 0 14px;font-size:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--b);border-radius:14px;padding:12px 14px}
+.tile b{display:block;color:var(--a);font-family:Cairo,Tajawal,sans-serif;font-size:15px;margin-bottom:2px}
+.tile p{margin:0;font-size:14.5px;line-height:1.55}
+.ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.ul li{display:flex;gap:10px;align-items:flex-start}
+.ul li i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;margin-top:2px}
+.ul li i svg{width:14px;height:14px}
+.ul.no li i{background:#c8372d}
+.tl{display:grid;gap:0;border-inline-start:3px solid var(--b);margin-inline-start:10px}
+.st{position:relative;padding:0 22px 14px 0}
+.st::before{content:"";position:absolute;right:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--c);border:3px solid #fff;box-shadow:0 0 0 2px var(--c)}
+.st b{display:block;color:var(--a);font-family:Cairo,Tajawal,sans-serif}
+.st p{margin:0;font-size:14.5px}
+.letter{background:var(--b);border-radius:16px;padding:16px 18px;border-inline-start:6px solid var(--c)}
+.letter p{margin:0 0 8px}
+.sig{text-align:left;font-weight:700;color:var(--a);margin:10px 0 0}
+.pt{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45}
+.pt th{background:var(--a);color:#fff;padding:8px 6px;font-weight:700}
+.pt td{padding:8px 6px;border-bottom:1px solid var(--b);text-align:center}
+.pt tr:nth-child(even) td{background:#fafaf8}
+.pt td:nth-child(3){font-weight:700;color:var(--a)}
+.small{font-size:12.5px;color:#6a6d74;margin:10px 0 0}
+.box{border:2px dashed var(--c);border-radius:14px;padding:12px 14px;margin-top:12px}
+.box b{color:var(--a)}
+.qa{display:grid;gap:10px}
+.qa div{background:var(--b);border-radius:12px;padding:10px 14px}
+.qa b{display:block;color:var(--a)}
+.ft{background:var(--b);padding:12px 22px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:13px;font-weight:700;color:var(--a);border-top:4px solid var(--c)}
+.ft .cr{font-weight:500;color:#555}
+.dot{position:absolute;border-radius:50%;background:var(--c);opacity:.13;pointer-events:none}
+#lkReset[hidden]{display:none!important}
+.filters{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:12px 14px;align-items:end}
+.filters label{display:flex;flex-direction:column;gap:5px;font-weight:800;font-size:14px}
+.filters label.wide{grid-column:1/-1}
+.filters select{min-height:46px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:0 10px;width:100%}
+.fReset{grid-column:1/-1;min-height:40px;border-radius:12px;border:1px dashed var(--ln);background:transparent;color:var(--ink);font-weight:700}
+.fReset[hidden]{display:none}
+.looks{width:100%;background:var(--pan);border:1px solid var(--ln);border-radius:16px;padding:10px 14px}
+.looks summary{cursor:pointer;font-weight:800;font-size:17px;min-height:40px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.lkrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:10px 0}
+.lkrow .lbl{margin:0;min-width:92px}
+.cuRow label{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px}
+.cuRow input[type=color]{width:46px;height:36px;border:1px solid var(--ln);border-radius:8px;padding:2px;background:#fff}
+.cuSw{color:#fff;font-weight:800;font-size:18px}
+.ghostb{background:transparent!important;color:var(--ink)!important;border:1px solid var(--ln)!important}
+.lkp{background:var(--pan);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-top:8px}
+.lkh{font-weight:800;font-size:14px;margin:4px 0 6px}
+.sw.sm button{width:32px;height:32px}
+.looks .sw button{width:36px;height:36px}
+.lkp .lkClr{display:block}
+.chips.sm button{min-height:36px;font-size:13.5px;padding:0 10px}
+#pptNow,#pptAll,#xPpt,[data-ppt],[data-act="exp"][data-f="ppt"]{display:none!important}
+.mhead h2{margin:8px 0 4px;font-size:26px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px;margin-top:14px}
+.mcard{background:var(--pan);border:1px solid var(--ln);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.mwide{grid-column:1/-1}
+.afr{position:relative;width:100%;aspect-ratio:16/9;background:#0f1622}
+.afr iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.mcard video{width:100%;aspect-ratio:16/9;background:#15445A;display:block}
+.mbody{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.mbody h3{margin:0;font-size:19px}.mbody p{margin:0;line-height:1.6}
+.mbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.mbtns button{min-height:44px;border-radius:12px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font-weight:800;padding:0 14px}
+.mbtns button.w{background:#c43e1c;border-color:#c43e1c;color:#fff}
+.mtip{margin-top:16px;background:var(--pan);border:1px dashed var(--ln);border-radius:14px;padding:12px 14px;line-height:1.7}
+.dsel{min-height:44px;min-width:200px;padding:0 12px;border-radius:12px;border:1px solid var(--ln);background:var(--pan);color:var(--ink);font:inherit;font-weight:700;font-size:15px}
+.lkClr{margin-top:8px;min-height:40px;border-radius:10px;border:1px solid var(--ln);background:transparent;color:var(--ink);font-weight:700;padding:0 12px}
+.lookb{background:linear-gradient(90deg,#07A86922,#3D7EB922)!important}
+/* ===== عناصر نشرات الوزارة ===== */
+.rib{display:block;width:max-content;max-width:100%;background:linear-gradient(90deg,var(--c),var(--a));color:#fff;font-weight:800;font-size:16px;padding:7px 18px 7px 34px;margin:16px -22px 10px 0;border-radius:0 0 0 0;border-top-left-radius:26px;border-bottom-left-radius:6px}
+.ul.arr li i{background:#fff;color:var(--a);box-shadow:0 0 0 2px var(--b)}
+.tri{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tri.four{grid-template-columns:repeat(2,1fr)}
+.tri>div{background:#f2f6f6;border-radius:18px;padding:14px 8px;text-align:center;font-weight:700;font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;align-items:center;gap:8px}
+.tri svg{width:36px;height:36px;color:var(--a)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+.notes>div{position:relative;background:var(--b);border:1.5px solid var(--a);border-radius:6px;padding:22px 8px 12px;text-align:center;font-weight:800;color:var(--a);box-shadow:4px 5px 0 rgba(0,0,0,.08)}
+.notes .n{position:absolute;top:-14px;right:50%;transform:translateX(50%);width:32px;height:32px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:13px;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--c)}
+.pills{display:grid;gap:12px}
+.pills.two{grid-template-columns:1fr 1fr;gap:12px 10px}
+.pills>div{display:flex;align-items:center;gap:0;min-height:58px}
+.pills .n{flex:none;width:52px;height:52px;border-radius:50%;background:#fff;color:var(--c);border:5px solid var(--a);display:grid;place-items:center;font-size:22px;font-weight:900;position:relative;z-index:1;box-shadow:0 3px 6px rgba(0,0,0,.15)}
+.pills>div>span:last-child{flex:1;background:linear-gradient(90deg,var(--c),var(--a));color:#fff;font-weight:800;font-size:15px;line-height:1.45;padding:9px 14px 9px 16px;margin-inline-start:-16px;padding-inline-start:24px;border-radius:0 0 0 0;border-top-left-radius:22px;border-bottom-left-radius:22px;box-shadow:0 3px 6px rgba(0,0,0,.12)}
+.pills.two>div>span:last-child{font-size:14px}
+.vrows{display:grid;gap:12px}
+.vrows>div{display:grid;grid-template-columns:auto 120px 1fr;align-items:center;gap:0;background:linear-gradient(90deg,#fff,#eef0f1);border-radius:14px;box-shadow:0 3px 8px rgba(0,0,0,.08);overflow:hidden}
+.vrows .k{font-size:40px;font-weight:900;color:var(--a);padding:2px 14px;line-height:1.1}
+.vrows b{color:var(--c);font-size:20px;padding:12px 4px;background:var(--b);align-self:stretch;display:flex;align-items:center}
+.vrows>div>span:last-child{font-weight:800;font-size:17px;padding:12px 14px;text-align:center}
+.zig{position:relative;display:grid;gap:6px;padding:4px 0}
+.zig::before{content:"";position:absolute;top:0;bottom:0;right:50%;width:4px;margin-right:-2px;background:var(--a);opacity:.5;border-radius:2px}
+.zig>div{position:relative;width:calc(50% - 26px);margin-right:0}
+.zig>div+div{margin-top:-34px}
+.zig>div:nth-child(even){margin-right:calc(50% + 26px)}
+.zig .n{position:absolute;top:12px;left:-40px;width:30px;height:30px;border-radius:50%;background:#fff;border:3px solid var(--c);color:var(--a);font-weight:900;display:grid;place-items:center;font-size:13px}
+.zig>div:nth-child(even) .n{left:auto;right:-40px}
+.zig p{margin:0;border:2px solid var(--c);border-radius:14px;padding:8px 10px;font-size:13.5px;font-weight:700;line-height:1.5;text-align:center;background:#fff}
+.zig>div:nth-child(3n+2) p{border-color:var(--a)}
+.zig>div:nth-child(3n) p{border-color:#b9bfc4}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
+.two-col .rib{margin-right:0}
+.quad{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quad>div{border-radius:26px 26px 26px 6px;background:var(--b);padding:14px;font-weight:700;font-size:14.5px;line-height:1.55;position:relative}
+.quad>div:nth-child(2){border-radius:26px 26px 6px 26px}.quad>div:nth-child(3){border-radius:26px 6px 26px 26px}.quad>div:nth-child(4){border-radius:6px 26px 26px 26px}
+.quad>div:nth-child(odd){background:color-mix(in srgb,var(--c) 16%,#fff)}
+.quad .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--a);color:#fff;font-size:13px;margin-left:6px}
+.pt.rep{margin-bottom:12px}
+.pt.rep thead th{background:var(--a);color:#fff;text-align:center}
+.pt.rep tbody th{background:var(--b);color:var(--a);width:22%;font-size:13.5px}
+.pt.rep td:first-child{width:34px;text-align:center}
+.chk{cursor:pointer;font-size:20px;color:var(--a);user-select:none}
+.shots{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.shotslot{position:relative;aspect-ratio:4/3;border:2px dashed var(--b);border-radius:12px;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:#fafbfb}
+.shotslot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.shotslot img:not([src]),.shotslot img[src=""]{display:none}
+.shotslot.has{border-style:solid}
+.shotslot.has .shotph{display:none}
+.shotph{color:var(--a);font-weight:700;font-size:14px}
+.sigs{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:14px;font-weight:700}
+.dodont{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.dodont>div{border-radius:16px;padding:12px}
+.dodont .do{background:var(--b)}
+.dodont .dont{background:#fdecec}
+.dodont h4{margin:0 0 10px;font-size:18px;color:var(--a)}
+.dodont .dont h4{color:#b3261e}
+.dodont .ul li span{font-size:14px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.nums>div{position:relative}
+.nums .k{font-size:34px;line-height:1;font-weight:300;color:#cfd6d8;margin-inline-end:6px;vertical-align:middle}
+.nums b{font-size:20px;color:var(--c);vertical-align:middle}
+.nums p{margin:6px 0 0;background:#f1f2f3;border-radius:14px;padding:10px 12px;font-size:14.5px;line-height:1.55}
+.src{margin-top:12px;color:#5d6068}
+.card.d-mo .hd{background:linear-gradient(135deg,var(--a) 20%,var(--c) 140%);border-bottom-left-radius:110px;padding-bottom:30px}
+.card.d-mo .ti{padding-top:18px}
+.card.d-mo .ti h2{font-size:30px;font-weight:900;color:var(--c);letter-spacing:-.3px}
+.card.d-mo .ic{width:58px;height:58px;border-radius:50%;background:var(--c);box-shadow:0 0 0 5px var(--b)}
+.card.d-mo .tag{background:transparent;padding:0;color:var(--a);font-size:14px}
+.card.d-mo .dot{opacity:.08}
+.card.d-mo .tile{background:#f2f6f6;border-radius:18px}
+.card.d-mo .ft{background:#fff;border-top:2px solid var(--b)}
+/* ===== تصاميم البطاقات ===== */
+.card.d-gr .hd{background:linear-gradient(120deg,var(--a) 0%,var(--a) 45%,var(--c) 130%)}
+.card.d-gr .ic{border-radius:50%;background:linear-gradient(135deg,var(--c),var(--a))}
+.card.d-gr .tile{background:linear-gradient(180deg,var(--b),#fff)}
+.card.d-sf{border-top:7px solid var(--a)}
+.card.d-sf .hd{background:var(--b);color:var(--a)}
+.card.d-sf .seal{box-shadow:0 0 0 3px var(--a)}
+.card.d-sf .tile{background:#fff;border:1.5px solid var(--b)}
+.card.d-fr::after{content:"";position:absolute;inset:9px;border:2px solid var(--c);border-radius:12px;pointer-events:none}
+.card.d-fr{box-shadow:inset 0 0 0 4px var(--a),0 12px 32px -14px rgba(0,0,0,.28)}
+.card.d-fr .hd{margin:16px 16px 0;border-radius:10px}
+.card.d-fr .ft{margin:0 16px 16px}
+.card.d-sd{border-right:16px solid var(--a)}
+.card.d-sd .hd{background:#fff;color:var(--a);border-bottom:4px solid var(--c)}
+.card.d-sd .seal{box-shadow:0 0 0 3px var(--b)}
+.card.d-sd .tile{border-right:5px solid var(--c);border-radius:8px}
+.card.d-pt .hd{background-color:var(--a);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28'%3E%3Cpath d='M14 2l12 12-12 12L2 14z' fill='none' stroke='white' stroke-opacity='.16' stroke-width='1.5'/%3E%3C/svg%3E")}
+.card.d-pt .bd{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18'%3E%3Ccircle cx='2' cy='2' r='1.4' fill='%23000' fill-opacity='.07'/%3E%3C/svg%3E")}
+.card.d-pt .ic{transform:rotate(45deg);border-radius:12px}.card.d-pt .ic svg{transform:rotate(-45deg)}
+.card.d-rb .hd{border-bottom:7px solid var(--c);box-shadow:0 7px 0 var(--b)}
+.card.d-rb .ti{margin-top:7px}
+.card.d-rb .tile{border-top:5px solid var(--c)}
+.card.d-rb .ft{border-top:7px solid var(--c)}
+.card.d-mn{box-shadow:0 0 0 1px #e3e3e3,0 8px 24px -16px rgba(0,0,0,.3)}
+.card.d-mn .hd{background:#fff;color:#333;border-bottom:2px solid var(--a)}
+.card.d-mn .seal{box-shadow:0 0 0 2px var(--a)}
+.card.d-mn .ic{background:var(--b);color:var(--a)}
+.card.d-mn .dot{display:none}
+.card.d-mn .tile{background:#fff;border:1px solid #e6e6e6}
+.card.d-ct .ti{flex-direction:column;text-align:center;padding-top:26px}
+.card.d-ct .ti h2{font-size:28px}
+.card.d-ct .ic{width:70px;height:70px;border-radius:50%;box-shadow:0 0 0 6px var(--b)}
+.card.d-ct .lead{text-align:center}
+.card.d-wv .hd{padding-bottom:40px;background-color:var(--a);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 40' preserveAspectRatio='none'%3E%3Cpath d='M0 22 C150 -6 300 46 450 18 S600 10 600 10 V40 H0z' fill='white'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:bottom;background-size:100% 34px}
+.card.d-wv .ti{margin-top:-14px}
+.card.d-wv .tile{border-radius:22px 6px 22px 6px}
+[contenteditable]:hover{outline:1px dashed rgba(0,0,0,.25);outline-offset:2px}
+.shot [contenteditable]:hover{outline:0}
+@media(max-width:420px){.tiles{grid-template-columns:1fr}.hd{font-size:11.5px;padding:14px}.ti h2{font-size:22px}.pt{font-size:12px}}
+</style>
+
+<style>
+.modal{position:fixed;inset:0;background:rgba(10,12,16,.72);display:none;place-items:center;padding:16px;z-index:9}
+.modal.on{display:grid}
+.mbox{background:var(--pan);color:var(--ink);border-radius:16px;max-width:560px;width:100%;max-height:92vh;overflow:auto;padding:16px;display:grid;gap:12px}
+.mbox img{width:100%;border-radius:10px;display:block}
+.mbox p{margin:0;font-size:15px}
+.mbox button{min-height:44px;border-radius:10px;border:0;background:var(--pri);color:#fff;font-weight:700}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:700;opacity:0;transition:opacity .25s;pointer-events:none;z-index:10}
+.toast.on{opacity:1}
+</style>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="صورة البطاقة"><div class="mbox">
+  <p id="mMsg">جارٍ تجهيز الصورة…</p>
+  <img id="mImg" alt="صورة البطاقة الجاهزة">
+  <button id="mDl" hidden>تنزيل الملف</button>
+  <button id="mClose">إغلاق</button>
+</div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+@media print{.top,.panel,.tabs,.bar,.tools,.addrow,.pintro,.modal,.toast{display:none!important}body{background:#fff}.band{padding:0}.grid{display:block}.cell{break-after:page;margin:0 0 0}.card{box-shadow:none;border-radius:0;max-width:none!important}}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const ICON={
+ trophy:'<path d="M7 4h10v4a5 5 0 0 1-10 0zM4 5h3v2a3 3 0 0 1-3-2zM20 5h-3v2a3 3 0 0 0 3-2zM10 14h4v3h-4zM8 20h8v-2H8z" fill="currentColor"/>',
+ chart:'<path d="M4 20V10h3v10zM10.5 20V4h3v16zM17 20v-7h3v7z" fill="currentColor"/>',
+ clip:'<path d="M9 3h6v3H9zM6 5h2v2h8V5h2a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm2 7h8v1.6H8zm0 4h6v1.6H8z" fill="currentColor"/>',
+ school:'<path d="M12 3l10 5-10 5L2 8zM6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5l-6 3z" fill="currentColor"/>',
+ smile:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="9" cy="10" r="1.3" fill="currentColor"/><circle cx="15" cy="10" r="1.3" fill="currentColor"/><path d="M8 14.5c1 1.5 2.4 2.2 4 2.2s3-.7 4-2.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ bell:'<path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM10 19a2 2 0 0 0 4 0" fill="currentColor"/>',
+ clock:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ home:'<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="currentColor"/>',
+ desk:'<path d="M3 10h18v2H3zM5 12v8M19 12v8M8 10V6h8v4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/>',
+ bulb:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2V16h5v-.1c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/>',
+ book:'<path d="M3 5.5C3 4.7 3.7 4 4.5 4H10c1.1 0 2 .9 2 2v13c0-.8-.7-1.5-1.5-1.5h-6C3.7 17.5 3 16.8 3 16zM21 5.5c0-.8-.7-1.5-1.5-1.5H14c-1.1 0-2 .9-2 2v13c0-.8.7-1.5 1.5-1.5h6c.8 0 1.5-.7 1.5-1.5z" fill="currentColor"/>',
+ target:'<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/>',
+ steps:'<path d="M3 20h5v-5h5v-5h5V5h3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+ pencil:'<path d="M4 20l1.2-4.6L16 4.6a2 2 0 012.8 0l.6.6a2 2 0 010 2.8L8.6 18.8z" fill="currentColor"/><path d="M4 20l4.6-1.2" stroke="currentColor" stroke-width="2"/>',
+ shield:'<path d="M12 3l8 3v6c0 4.6-3.4 8.3-8 9-4.6-.7-8-4.4-8-9V6z" fill="currentColor"/>',
+ star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="2.5" fill="currentColor"/><path d="M4 7l8 6 8-6" fill="none" stroke="#fff" stroke-width="2"/>',
+ heart:'<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0112 7.6 4.3 4.3 0 0119.5 10c0 5.6-7.5 10-7.5 10z" fill="currentColor"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="2.5" fill="currentColor"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ q:'<circle cx="12" cy="12" r="9.5" fill="currentColor"/><path d="M9.3 9.3a2.8 2.8 0 115 1.7c-.9.8-2.3 1.2-2.3 2.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.3" fill="#fff"/>',
+ note:'<rect x="4" y="3" width="16" height="18" rx="2.5" fill="currentColor"/><path d="M8 8h8M8 12h8M8 16h5" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ key:'<circle cx="8" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M12.5 12H21M18 12v3.5M15 12v2.5" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+ people:'<circle cx="9" cy="8" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5zM14.5 19c.2-2.4-.6-4-1.8-5 3.9-.9 8.3.7 8.3 5z" fill="currentColor"/>',
+ check:'<path d="M5 12.5l4.2 4L19 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>',
+ x:'<path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>'
+};
+const svg=n=>`<svg viewBox="0 0 24 24" aria-hidden="true">${ICON[n]||''}</svg>`;
+const EMO=['📚','✏️','📝','📖','🎯','⭐','🌟','💡','🧠','⏰','📅','🏆','✅','💚','🤝','🏫','🌱','🔑','📊','🕌','❤️','👏','💪','🎓'];
+function icOf(id,def){let v='';try{v=(JSON.parse(localStorage.getItem('ceLook')||'{}')[id]||{}).ic||''}catch(e){}
+  if(typeof LK!=='undefined'&&LK[id])v=LK[id].ic||'';
+  if(v==='none')return '';if(v.startsWith('e:'))return `<span class="emo">${esc(v.slice(2))}</span>`;if(v.startsWith('t:'))return `<span class="ictx">${esc(v.slice(2))}</span>`;
+  return svg(ICON[v]?v:def)}
+const PAL=[
+ {n:'هوية وزارة التعليم ٢٠٢٥: أزرق بترولي وأخضر',a:'#15445A',b:'#E2F3EC',c:'#07A869',moe:1},
+ {n:'هوية وزارة التعليم ٢٠٢٥: أزرق وتركواز',a:'#3D7EB9',b:'#E6EEF6',c:'#0DA9A6',moe:1},
+ {n:'زمردي',a:'#0f6e5c',b:'#e6f3ee',c:'#f0a51e'},
+ {n:'ملكي',a:'#1d3f9a',b:'#e9effc',c:'#ff8a3d'},
+ {n:'وردي',a:'#a8305f',b:'#fbeaf1',c:'#22a597'},
+ {n:'شمسي',a:'#b7471a',b:'#fdefe4',c:'#1e7b8f'},
+ {n:'ليلي',a:'#1f2b4d',b:'#edf0f7',c:'#e9b21c'},
+ {n:'بنفسجي',a:'#5b2a86',b:'#f1eafa',c:'#f2a541'},
+ {n:'سماوي',a:'#0b6fa4',b:'#e4f3fb',c:'#f6b93b'},
+ {n:'زيتوني',a:'#4f6228',b:'#f1f4e6',c:'#c8862a'},
+ {n:'عنّابي',a:'#7a1f2b',b:'#f8e9eb',c:'#c9a227'},
+ {n:'فيروزي',a:'#0e7c86',b:'#e3f5f5',c:'#ef6f6c'},
+ {n:'لافندر',a:'#6a4c93',b:'#f3eefa',c:'#e78fb3'},
+ {n:'برتقالي',a:'#c4541b',b:'#fff1e6',c:'#2a7f62'},
+ {n:'قهوة',a:'#5d4037',b:'#f5eee9',c:'#d4a24c'},
+ {n:'نعناعي',a:'#1f7a5a',b:'#e8f8f1',c:'#7fb3d5'},
+ {n:'رمادي أنيق',a:'#37474f',b:'#eef1f3',c:'#e0a526'},
+ {n:'وطني أخضر',a:'#006c35',b:'#e7f4ec',c:'#b8973d'},
+ {n:'وردي فاتح',a:'#c2185b',b:'#fdecf3',c:'#8e6cc0'},
+ {n:'هوية وزارة التعليم ٢٠٢٥: تركواز وذهبي',a:'#0DA9A6',b:'#F3F0E6',c:'#C1B489',moe:1}
+];
+const DES=[
+ {k:'cl',n:'كلاسيكي'},{k:'gr',n:'متدرّج'},{k:'sf',n:'هادئ فاتح'},{k:'fr',n:'إطار رسمي'},
+ {k:'sd',n:'شريط جانبي'},{k:'pt',n:'زخرفة هندسية'},{k:'rb',n:'شرائط ملونة'},{k:'mn',n:'بسيط أنيق'},
+ {k:'ct',n:'عنوان في الوسط'},{k:'wv',n:'موجة'},{k:'mo',n:'نمط نشرات الوزارة'}
+];
+const DESK=DES.map(d=>'d-'+d.k);
+let LK={};try{LK=JSON.parse(localStorage.getItem('ceLook')||'{}')}catch(e){}
+const saveLK=()=>{try{localStorage.setItem('ceLook',JSON.stringify(LK))}catch(e){}mark()};
+function palOf(p){if(p==='cu'){const u=S.cu||{a:'#15445A',c:'#07A869'};return{n:'لونك الخاص',a:u.a,b:mixW(u.a),c:u.c}}return PAL[p]||PAL[0]}
+function mixW(h){const n=parseInt(h.slice(1),16),f=x=>Math.round(x+(255-x)*.9);return'#'+[f(n>>16),f(n>>8&255),f(n&255)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function lookOf(card){const id=card.id?card.id.replace('card-',''):'';const o=LK[id]||{};const dd=card.dataset&&card.dataset.dd;return{pal:palOf(o.p!=null?o.p:S.p),d:o.d||((!S.d||S.d==='cl')&&dd?dd:(S.d||'cl'))}}
+const DEF={dept:'الإدارة العامة للتعليم بمنطقة ........',school:'مدرسة ........',principal:'........',year:'العام الدراسي 1448هـ',term:'الفصل الدراسي الأول',credit:'',g:'m',s:'i',p:0,showCredit:false,digits:'ar',off:true};
+let S=Object.assign({},DEF);S.logo='';
+let firstRun=false;
+try{firstRun=!localStorage.getItem('ceStudio2');localStorage.removeItem('ceStudio');Object.assign(S,JSON.parse(localStorage.getItem('ceStudio2')||'{}'))}catch(e){}
+function mark(){const el=document.getElementById('saveSt');if(!el)return;const d=new Date();el.textContent='تم الحفظ ✓ '+d.toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit'})}
+const save=()=>{try{const o=Object.assign({},S);delete o.logo;localStorage.setItem('ceStudio2',JSON.stringify(o))}catch(e){}mark()};
+try{S.logo=localStorage.getItem('ceLogo')||''}catch(e){}
+if(!S.moe2){if(!(PAL[S.p]&&PAL[S.p].moe))S.p=0;S.off=true;S.moe2=1;try{const o=Object.assign({},S);delete o.logo;localStorage.setItem('ceStudio2',JSON.stringify(o))}catch(e){}}
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const g=(m,f)=>S.g==='m'?m:f;
+const P=()=>S.s==='p';
+const li=(arr,cls='')=>`<ul class="ul ${cls}">${arr.map(t=>`<li><i>${svg(cls?'x':'check')}</i><span>${t}</span></li>`).join('')}</ul>`;
+const tiles=arr=>`<div class="tiles">${arr.map(([h,t])=>`<div class="tile"><b>${h}</b><p>${t}</p></div>`).join('')}</div>`;
+
+function gradesTiles(){
+  return P()?tiles([['الثالث الابتدائي','لغتي والرياضيات'],['السادس الابتدائي','لغتي الجميلة، الرياضيات، العلوم، اللغة الإنجليزية']])
+            :tiles([['الثالث المتوسط','اللغة العربية، الرياضيات، العلوم، الإنجليزية'],['بقية الصفوف','تُبنى أسئلتها وفق جداول المواصفات نفسها استعدادًا لها']]);
+}
+function planRows(){
+  const gr=P()?['الثالث والسادس','السادس','السادس','الثالث والسادس']:['الثالث المتوسط','الثالث المتوسط','الثالث المتوسط','الثالث المتوسط'];
+  const r=[['الأحد','الرياضيات',gr[0],'ساعتان ونصف'],['الاثنين','اللغة الإنجليزية',gr[1],'ساعتان'],['الأربعاء','العلوم',gr[2],'ساعتان'],['الخميس',P()?'لغتي':'اللغة العربية',gr[3],'ساعتان']];
+  return r.map(x=>`<tr><td>${x[0]}</td><td>—/—/1448</td><td>${x[1]}</td><td>${x[2]}</td><td>${x[3]}</td></tr>`).join('');
+}
+
+const CARDS=()=>[
+ {id:'def',ty:'nsh',a:'sc',tag:'تعريف',ic:'book',t:'ما الاختبارات المركزية؟',b:()=>`
+  <p class="lead">اختبارات ختامية موحّدة في المواد الأساسية، تُبنى أسئلتها بمواصفات وضوابط محددة في ضوء المناهج الدراسية، وتُطبَّق ضمن اختبارات نهاية الفترة الدراسية لقياس مستوى التحصيل الدراسي.</p>
+  ${tiles([['من يُعدّها؟','لجنة فنية بإدارة التعليم من المشرفين والمعلمين المتميزين، بنموذجين لكل مادة يُحكَّمان قبل التطبيق.'],['على من تُطبَّق؟','طلبة التعليم العام الحكومي والأهلي في الصفوف المستهدفة.'],['من يُستثنى؟','مدارس التعليم المستمر، وتعليم الكبيرات، والطلبة ذوو الإعاقة.'],['من يطبّقها في المدرسة؟','لجنة التحصيل الدراسي برئاسة '+g('مدير','مديرة')+' المدرسة.']])}
+  <div class="box"><b>الصفوف والمواد المستهدفة</b></div>
+  <div style="margin-top:10px">${gradesTiles()}</div>
+  <p class="small">* الصفوف والمواد ومواعيدها وفق تعميم إدارة التعليم للعام الدراسي الحالي.</p>`},
+ {id:'goal',a:'sc',tag:'لماذا؟',ic:'target',t:'أهداف الاختبارات المركزية',b:()=>`
+  <p class="lead">ليست مجرد اختبار، بل أداة لتحسين التعلّم في المدرسة كلها.</p>
+  ${tiles([['توحيد معايير التقويم','قياس عادل بأسئلة موحّدة المستوى لجميع '+g('الطلاب','الطالبات')+'.'],['قياس دقيق للتحصيل','مؤشرات موضوعية عن مستوى '+g('الطالب','الطالبة')+' في المهارات الأساسية.'],['تغطية المقرر كاملًا','شمول جميع الوحدات والمهارات والمعارف المطلوبة للفترة.'],['تجويد بناء الأسئلة','أسئلة مبنية وفق جداول المواصفات ومحكّمة فنيًا.'],['تطوير ممارسات التدريس','الاستفادة من النتائج في تحسين التدريس والتقويم.'],['رفع نواتج التعلم','تحسين الأداء في الاختبارات الوطنية «نافس» والدولية.'],['تشخيص القوة والضعف','تحديد جوانب القوة والضعف في تعلّم المواد الدراسية.'],['المقارنة بالمستوى المطلوب','مقارنة الأداء الحالي بالمستوى المستهدف لتحسين نواتج التعلم.']])}`},
+ {id:'prep',a:'st',tag:'تهيئة واستعداد',ic:'steps',t:g('خطتك للاستعداد يا بطل','خطتكِ للاستعداد يا بطلة'),b:()=>`
+  <div class="tl">
+   <div class="st"><b>قبل أسبوعين</b><p>${g('راجع كل وحدة وحدها، واكتب ملخصًا قصيرًا بالقوانين والمفاهيم المهمة.','راجعي كل وحدة وحدها، واكتبي ملخصًا قصيرًا بالقوانين والمفاهيم المهمة.')}</p></div>
+   <div class="st"><b>قبل أسبوع</b><p>${g('حلّ نماذج اختبارات وأسئلة اختيار من متعدد، وحدّد المهارات التي تحتاج تقوية.','حلّي نماذج اختبارات وأسئلة اختيار من متعدد، وحدّدي المهارات التي تحتاج تقوية.')}</p></div>
+   <div class="st"><b>قبل يوم</b><p>${g('مراجعة خفيفة للملخصات فقط، جهّز أدواتك، ونَم مبكرًا.','مراجعة خفيفة للملخصات فقط، جهّزي أدواتكِ، ونامي مبكرًا.')}</p></div>
+   <div class="st"><b>صباح الاختبار</b><p>${g('فطور خفيف، احضر مبكرًا، واذكر الله وتوكّل عليه.','فطور خفيف، احضري مبكرًا، واذكري الله وتوكّلي عليه.')}</p></div>
+  </div>
+  <div class="box"><b>${P()?'تذكير للصغار:':'سرّ النجاح:'}</b> ${P()?g('اسأل معلمك عن أي درس لم تفهمه، فالسؤال شجاعة.','اسألي معلمتكِ عن أي درس لم تفهميه، فالسؤال شجاعة.'):'المراجعة القصيرة المتكررة أقوى من السهر ليلة الاختبار.'}</div>`},
+ {id:'keys',a:'st',tag:'مفاتيح الاستعداد',ic:'key',t:'ستة مفاتيح لأداء متميّز',b:()=>tiles([
+   ['تنظيم الوقت',g('ضَع جدولًا دراسيًا منتظمًا لمراجعة المواد.','ضَعي جدولًا دراسيًا منتظمًا لمراجعة المواد.')],
+   ['الفهم قبل الحفظ','التركيز على المفاهيم الرئيسة بدلًا من الحفظ فقط.'],
+   ['حل نماذج سابقة','التدرّب على نماذج اختبارات الأعوام السابقة يعزّز الثقة.'],
+   ['النوم الكافي','النوم المبكر يحمي من الإرهاق الذهني.'],
+   ['التغذية السليمة','وجبات صحية تحسّن التركيز والاستيعاب.'],
+   ['الثقة والتوكّل',g('ثق بنفسك، وابدأ يومك بذكر الله والدعاء.','ثقي بنفسكِ، وابدئي يومكِ بذكر الله والدعاء.')]])},
+ {id:'day',a:'st',tag:'داخل القاعة',ic:'pencil',t:'مهارات يوم الاختبار',b:()=>li([
+   g('اقرأ السؤال كاملًا وحدّد المطلوب قبل أن تجيب.','اقرئي السؤال كاملًا وحدّدي المطلوب قبل أن تجيبي.'),
+   g('ابدأ بالأسئلة السهلة ثم عُد إلى الصعبة.','ابدئي بالأسئلة السهلة ثم عودي إلى الصعبة.'),
+   g('في الاختيار من متعدد استبعد الخيارات الخاطئة أولًا.','في الاختيار من متعدد استبعدي الخيارات الخاطئة أولًا.'),
+   g('ظلّل أو اكتب إجابتك بدقة في المكان المخصص من ورقة الإجابة.','ظلّلي أو اكتبي إجابتكِ بدقة في المكان المخصص من ورقة الإجابة.'),
+   g('وزّع وقتك، ولا تتوقف طويلًا عند سؤال واحد.','وزّعي وقتكِ، ولا تتوقفي طويلًا عند سؤال واحد.'),
+   g('راجع إجاباتك وتأكد من اسمك قبل التسليم.','راجعي إجاباتكِ وتأكدي من اسمكِ قبل التسليم.')])},
+ {id:'rules',a:'st',tag:'تعليمات',ic:'shield',t:'التزامات وممنوعات',b:()=>`
+  <p class="lead" style="margin-top:0"><b style="color:var(--a)">التزم${g('','ي')} بـ:</b></p>
+  ${li(['الحضور قبل موعد الاختبار بخمس عشرة دقيقة على الأقل.','إحضار الأدوات: قلم رصاص، ممحاة، مسطرة، وقلم أزرق.','الهدوء التام واتباع تعليمات '+g('الملاحظ','الملاحظة')+'.','لا يُسمح بتسليم ورقة الإجابة قبل مضيّ نصف الوقت المحدد للاختبار.','كتابة الاسم ورقم الجلوس بوضوح، والتوقيع عند تسليم الورقة.'])}
+  <p class="lead"><b style="color:#c8372d">يُمنع:</b></p>
+  ${li(['إدخال الجوال أو الساعات الذكية إلى القاعة.','تبادل الأدوات أو الحديث أثناء الاختبار.','الكتابة على النموذج في غير الأماكن المخصصة.','تصوير الأسئلة أو الإجابات ونشرها في وسائل التواصل.'],'no')}
+  <p class="small">* تُكيَّف التعليمات وفق ضوابط المدرسة ولجنة الاختبارات.</p>`},
+ {id:'smsg',ty:'msg',a:'st',tag:g('رسالة إلى طلابنا','رسالة إلى طالباتنا'),ic:'star',t:g('أنت قادر.. وأنت مستعد','أنتِ قادرة.. وأنتِ مستعدة'),b:()=>`
+  <div class="letter">
+   <p><b>${g('عزيزي الطالب،','عزيزتي الطالبة،')}</b></p>
+   <p>${g('الاختبار المركزي فرصة لتُري نفسك ما تعلّمته طوال الفصل. لقد درست واجتهدت، وكل دقيقة مراجعة الآن تقرّبك من التميّز. ثق بنفسك، ونظّم وقتك، ولا تجعل القلق يسرق تركيزك.','الاختبار المركزي فرصة لتُري نفسكِ ما تعلّمتِه طوال الفصل. لقد درستِ واجتهدتِ، وكل دقيقة مراجعة الآن تقرّبكِ من التميّز. ثقي بنفسكِ، ونظّمي وقتكِ، ولا تجعلي القلق يسرق تركيزكِ.')}</p>
+   <p>${g('نحن فخورون بك، وننتظر أن نرى أثر جهدك.','نحن فخورون بكِ، وننتظر أن نرى أثر جهدكِ.')}</p>
+   <p class="sig">${g('مدير المدرسة ومعلموها','مديرة المدرسة ومعلماتها')}</p>
+  </div>
+  <div class="tiles" style="margin-top:12px"><div class="tile"><b>${g('ثق','ثقي')}</b><p>بما تعلّمت${g('','ِ')}</p></div><div class="tile"><b>${g('نظّم','نظّمي')}</b><p>وقت${g('ك','كِ')} ونوم${g('ك','كِ')}</p></div></div>`},
+ {id:'pmsg',ty:'msg',a:'pa',tag:'رسالة إلى أولياء الأمور',ic:'mail',t:'شركاؤنا في النجاح',b:()=>`
+  <div class="letter">
+   <p><b>ولي الأمر الكريم، السلام عليكم ورحمة الله وبركاته،</b></p>
+   <p>تستعد المدرسة لتطبيق الاختبارات المركزية ضمن اختبارات نهاية ${esc(S.term)}، وهي اختبارات موحّدة تقيس تحصيل ${g('ابنكم','ابنتكم')} في المواد الأساسية وفق معايير دقيقة. ودوركم في هذه المرحلة لا يقل عن دور المدرسة.</p>
+   <p>نرجو متابعة جدول الاختبارات، وتهيئة جو هادئ للمراجعة، والحرص على الحضور المبكر يوم الاختبار، والتواصل معنا عند أي استفسار.</p>
+   <p class="sig">${g('مدير المدرسة','مديرة المدرسة')}: ${esc(S.principal)}</p>
+  </div>`},
+ {id:'ptips',a:'pa',tag:'لأولياء الأمور',ic:'heart',t:g('كيف تدعم ابنك؟','كيف تدعم ابنتك؟'),b:()=>`
+  ${tiles([['النوم الكافي','نوم مبكر قبل يوم الاختبار، فالذاكرة تثبت أثناء النوم.'],['الغذاء المتوازن','فطور خفيف صباح الاختبار، وماء كافٍ خلال اليوم.'],['تنظيم الأجهزة','تقليل وقت الجوال والألعاب أيام المراجعة.'],['مكان هادئ','زاوية مراجعة مرتبة بعيدًا عن التشويش.'],['التشجيع لا الضغط','عبارات الثقة والدعاء تصنع فرقًا أكثر من التهديد.'],['متابعة المدرسة','الاطلاع على الجدول والتواصل مع '+g('المعلمين','المعلمات')+'.']])}
+  ${P()?'<div class="box"><b>للمرحلة الابتدائية:</b> راجِعوا مع '+g('ابنكم','ابنتكم')+' بجلسات قصيرة (20–25 دقيقة) مع فواصل، واجعلوها ممتعة.</div>':''}`},
+ {id:'plan',a:'sc',tag:'خطة الاختبارات',ic:'cal',t:'خطة الاختبارات المركزية',b:()=>`
+  <table class="pt"><thead><tr><th>اليوم</th><th>التاريخ</th><th>المادة</th><th>الصف</th><th>الزمن</th></tr></thead><tbody>${planRows()}</tbody></table>
+  <p class="small">* الأيام والأزمنة نموذج للاسترشاد؛ ${g('انقر','انقري')} على أي خانة لتعبئتها وفق تعميم إدارة التعليم.</p>
+  <div class="tl" style="margin-top:14px">
+   <div class="st"><b>التوعية</b><p>نشر الإنفوجرافيك ورسائل الأسرة، والتعريف بالاختبارات في الإذاعة والفصول.</p></div>
+   <div class="st"><b>التهيئة</b><p>حصص مراجعة تغطي جميع وحدات المقرر ومهاراته.</p></div>
+   <div class="st"><b>التدريب</b><p>اختبارات تجريبية بنمط الاختبار المركزي وتدريب على ورقة الإجابة.</p></div>
+   <div class="st"><b>التطبيق</b><p>لجنة التحصيل تجهّز القاعات والنماذج وفرق التصحيح والرصد.</p></div>
+  </div>`},
+ {id:'role',a:'sc',tag:'دور المدرسة',ic:'people',t:g('دور المدرسة والمعلمين','دور المدرسة والمعلمات'),b:()=>li([
+   '<b>التوعية:</b> شرح وافٍ لأهمية الاختبارات المركزية وطريقة التعامل معها.',
+   '<b>الدعم:</b> ورش عمل ومراجعات للمواد الأساسية.',
+   '<b>التغطية:</b> استيفاء جميع مهارات المقرر ومعارفه للفترة الدراسية.',
+   '<b>التدريب:</b> اختبارات تجريبية بنمط الاختبار المركزي وتدريب على ورقة الإجابة.',
+   '<b>الشراكة:</b> التواصل مع الأسر عبر القنوات الرسمية للمدرسة.',
+   '<b>التنظيم:</b> تهيئة القاعات والنماذج وفق ضوابط لجنة التحصيل الدراسي.'])},
+ {id:'cmt',a:'sc',tag:'وفق دليل الوزارة',ic:'shield',t:'لجان الاختبارات المركزية ومهامها',b:()=>`
+  <h3 class="h3" style="margin-top:4px">لجنة التحصيل الدراسي (داخل المدرسة)</h3>
+  <p class="lead" style="margin-top:0">لجنة داخلية ${g('يرأسها مدير','ترأسها مديرة')} المدرسة، تتولّى تطبيق إجراءات الاختبار داخل المدرسة وتشكيل فرق العمل واللجان الفرعية:</p>
+  ${li(['تجهيز قاعات الاختبار وتهيئة كافة الظروف المناسبة للتطبيق.','المسؤولية المباشرة عن تطبيق ضوابط تنظيم أعمال الاختبارات، والتزام المدرسة بها.','طباعة وحفظ نماذج الأسئلة من نظام «اختبار» بعدد '+g('الطلاب','الطالبات')+' قبل موعد الاختبار فور اعتمادها في النظام.','تشكيل فرق للتصحيح والمراجعة والرصد.','حفظ أوراق الإجابات وقوائم الرصد، وتسليمها للجنة الإشرافية عند الحاجة.'])}
+  <h3 class="h3">اللجان الفنية (بإدارة التعليم)</h3>
+  ${tiles([['بناء نموذجين','أساسي ومكافئ لكل مادة وفق جداول المواصفات مع مفاتيح الإجابة.'],['التحكيم والتجويد','تحكيم النماذج ورفعها في نظام «اختبار».'],['المحكّم الخارجي','تحكيم نماذج إدارات تعليم أخرى المسندة من الإدارة العامة.'],['العينة العشوائية','إعادة تصحيح عينة من الأوراق ومقارنتها بالدرجة المرصودة.']])}
+  <p class="small">* المصدر: دليل وزارة التعليم، الفصل السادس: الاختبارات المركزية.</p>`},
+ {id:'teacher',a:'sc',tag:g('للمعلمين','للمعلمات'),ic:'pencil',t:g('دور المعلم في الاختبارات المركزية','دور المعلمة في الاختبارات المركزية'),b:()=>`
+  <h3 class="h3" style="margin-top:4px">المرحلة الأولى: الاستعداد المبكر</h3>
+  ${tiles([['التدريس','تغطية كافة عناصر المقرر ومهاراته، وإنهاؤه في موعده حسب الخطة.'],['مهارات التفكير','تنمية الفهم القرائي والتفكير الناقد والإبداعي وحل المشكلات.'],['دعم التعلم','توظيف منصة مدرستي وعين، وأدوات تقويم متنوعة وخطط علاجية وإثرائية.'],['التهيئة','توضيح أهداف الاختبارات وتوعية '+g('الطلاب','الطالبات')+' بدراسة كامل المقرر.']])}
+  <h3 class="h3">المرحلة الثانية: التطبيق</h3>
+  ${li(['استلام نماذج التصحيح المعتمدة من إدارة المدرسة والمشاركة في لجان التصحيح.','الالتزام بضوابط التصحيح والمراجعة والتدقيق وفق دليل أنظمة وإجراءات الاختبارات.'])}
+  <h3 class="h3">المرحلة الثالثة: الرصد والتحليل</h3>
+  ${li(['رصد الدرجات في الكشوف ونظام «نور» ومراجعتها ومطابقتها.','تحليل النتائج وتشخيص جوانب القوة والضعف.','التخطيط لتحسين الأداء التدريسي في ضوء النتائج.'])}
+  <p class="small">* المصدر: لقاء «أدوار ومسؤوليات المدرسة في الاختبارات المركزية».</p>`},
+ {id:'psy',a:'sc',tag:'التوجيه الطلابي',ic:'heart',t:'خطة التهيئة النفسية للاختبارات المركزية',b:()=>`<table class="pt pt2"><thead><tr><th>م</th><th>الإجراء</th></tr></thead><tbody>${[
+   'تعريف الطلبة والمجتمع المدرسي والمحلي بالاختبارات المركزية وأهميتها عبر قنوات التواصل الرسمية والزيارات الإرشادية.',
+   'تحفيز الطلبة لأقرانهم في تكوين اتجاهات إيجابية نحو الاختبارات من خلال المجلس الطلابي.',
+   'عقد مجلس أولياء الأمور للتوعية بأهمية الاختبارات وتنفيذ خطط التدخلات التربوية.',
+   'استثمار المنصات الرسمية لتوعية أولياء الأمور بمهارات الاستذكار المعينة على رفع التحصيل.',
+   'استثمار الحصص الدراسية للتوعية بأهمية الاستعداد الجاد للاختبارات.',
+   'تزويد الطلبة بمهارات الاستذكار الجيد ومهارات التغلب على القلق وتقديم الدعم النفسي.',
+   'تكثيف الأنشطة المعزّزة لقيم التسامح والإيجابية والمثابرة والانضباط.',
+   'تفعيل التوجيه الجمعي والفردي للتغلب على الصعوبات أثناء أداء الاختبارات.',
+   'متابعة إجراءات الخطة وتقويمها وتعديلها لتعزيز فاعليتها.',
+   'إعداد ورفع التقرير متضمنًا الجهود والتوصيات لإدارة التعليم.'].map((t,i)=>`<tr><td>${i+1}</td><td>${t}</td></tr>`).join('')}</tbody></table>`},
+ {id:'nashra',ty:'nsh',a:'all',tag:'نشرة شاملة',ic:'note',t:'نشرة تعريفية عن الاختبارات المركزية',b:()=>`
+  <p class="lead">السلام عليكم ورحمة الله وبركاته، يسرّنا في مدرستنا تقديم هذه النشرة التعريفية بالاختبارات المركزية، إيمانًا بدورها في تطوير العملية التعليمية وقياس نواتج التعلم.</p>
+  <h3 class="h3">ما الاختبارات المركزية؟</h3>
+  <p>اختبارات ختامية تُطبَّق ضمن اختبارات نهاية الفترة الدراسية في المواد الأساسية (${P()?'لغتي والرياضيات للصف الثالث، ولغتي الجميلة والرياضيات والعلوم واللغة الإنجليزية للصف السادس':'اللغة العربية، الرياضيات، العلوم، اللغة الإنجليزية'})، بأسئلة ذات مواصفات وضوابط محددة في ضوء المناهج، تُعدّها لجان مختصة بإدارة التعليم.</p>
+  <h3 class="h3">أهدافها</h3>
+  ${li(['تغطية جميع الوحدات والمهارات المطلوبة في كامل المقرر.','تجويد بناء الأسئلة وصياغتها.','رفع التحصيل في نتائج الدراسات الوطنية والدولية.','تشخيص جوانب القوة والضعف ومقارنة الأداء بالمستوى المطلوب.'])}
+  <h3 class="h3">الفئات المستهدفة</h3>
+  <p>${P()?g('طلاب المرحلة الابتدائية في الصفين الثالث والسادس.','طالبات المرحلة الابتدائية في الصفين الثالث والسادس.'):g('طلاب الصف الثالث المتوسط.','طالبات الصف الثالث المتوسط.')} وفق تعميم إدارة التعليم.</p>
+  <h3 class="h3">للاستعداد ننصح بـ</h3>
+  <p>تنظيم الوقت، التركيز على الفهم، حل نماذج سابقة، النوم الكافي، والتغذية السليمة.</p>
+  <div class="letter" style="margin-top:12px"><p><b>${g('عزيزي الطالب، تذكّر:','عزيزتي الطالبة، تذكّري:')}</b> ${g('الاختبار فرصة لمعرفة مستواك والتطوّر، وثقتك بنفسك وتنظيم وقتك مفتاحا النجاح.','الاختبار فرصة لمعرفة مستواكِ والتطوّر، وثقتكِ بنفسكِ وتنظيم وقتكِ مفتاحا النجاح.')}</p>
+  <p style="margin:0"><b>أولياء الأمور الكرام:</b> نحثّكم على دعم ${g('أبنائكم','بناتكم')} وتشجيع${g('هم','هن')}، وتقليل التوتر، وتوفير بيئة مناسبة للمذاكرة في المنزل.</p></div>
+  <p class="sig" style="text-align:center">مع تمنياتنا للجميع بالتوفيق والنجاح</p>`},
+ {id:'cheat',a:'st',tag:'النزاهة',ic:'shield',t:'النزاهة أولًا: التدرّج في حالات الغش',b:()=>`
+  <p class="lead" style="margin-top:0">${g('نثق بأنك تجتهد بنفسك، وهذه الضوابط المعتمدة حتى تكون على بيّنة:','نثق بأنكِ تجتهدين بنفسكِ، وهذه الضوابط المعتمدة حتى تكوني على بيّنة:')}</p>
+  <div class="tl">
+   <div class="st"><b>المرة الأولى</b><p>سحب وسيلة الغش، وإلغاء درجة السؤال الذي غُشّ فيه، وأخذ تعهّد خطي بعدم التكرار.</p></div>
+   <div class="st"><b>المرة الثانية</b><p>إلغاء الاختبار في المادة، و${g('يُعدّ مكملًا يُختبر','تُعدّ مكملة تُختبر')} في الدور الثاني.</p></div>
+   <div class="st"><b>المرة الثالثة</b><p>الحرمان من بقية المواد التالية في الجدول بعد موافقة إدارة التعليم.</p></div>
+  </div>
+  <div class="box"><b>سرية الأسئلة:</b> ${g('من يثبت تورّطه في الإخلال بالسرية يُلغى اختباره في المادة ويُحال للتوجيه الطلابي، ومع التكرار يُلغى اختباره في جميع المواد ذلك العام.','من يثبت تورّطها في الإخلال بالسرية يُلغى اختبارها في المادة وتُحال للتوجيه الطلابي، ومع التكرار يُلغى اختبارها في جميع المواد ذلك العام.')} ويُمنع تصوير الأسئلة أو الإجابات ونشرها، ويُحال المخالف للجهات المختصة.</div>
+  <p class="small">* المصدر: دليل الاختبارات – الأسس الفنية والعمليات الإجرائية، ويُرجع إليه في التفاصيل الخاصة بكل مرحلة وصف.</p>`},
+ {id:'absence',a:'pa',tag:'لأولياء الأمور',ic:'cal',t:'الغياب والأعذار المقبولة',b:()=>`
+  <h3 class="h3" style="margin-top:4px">الأعذار المقبولة</h3>
+  ${li(['التقارير الطبية المعتمدة (حالات مرضية أو تنويم).','مرافقة مريض من الأقارب من الدرجة الأولى.','وفاة أحد الأقارب من الدرجة الأولى.','الحوادث المرورية أو الظروف الأمنية والقهرية.'])}
+  <div style="margin-top:12px">${tiles([['الغياب بعذر مقبول','يُسمح بدخول الاختبار البديل في موعده المحدد، وتُحتسب الدرجة الفعلية.'],['الغياب بدون عذر','لا يُعاد الاختبار في الفترة نفسها، و'+g('يُعدّ الطالب مكملًا','تُعدّ الطالبة مكملة')+' في الدور الثاني.']])}</div>
+  <div class="box"><b>تقديم الاختبار:</b> يُمنع تقديم الاختبارات أو تأخيرها إلا بقرار رسمي، ويُقبل التقديم للسفر للعلاج أو مرافقة مريض بتقارير معتمدة، أو تمثيل المملكة، بموافقة مسبقة من إدارة التعليم.</div>`},
+ {id:'proctor',a:'sc',tag:g('للملاحظين','للملاحظات'),ic:'check',t:g('توصيات للملاحظ في لجان الاختبار','توصيات للملاحظة في لجان الاختبار'),b:()=>li([
+   'التأكد من جلوس كل '+g('طالب','طالبة')+' في مكانه المخصص حسب الكشوف المعتمدة.',
+   'التذكير بكتابة الاسم ورقم الجلوس بوضوح قبل البدء.',
+   'التنبيه العام على طريقة تظليل الإجابات قبل البدء، دون أي تدخل أثناء الحل.',
+   'توجيه '+g('الطلاب','الطالبات')+' لقراءة التعليمات والأسئلة كاملة، والبدء بالأسهل.',
+   'التذكير الدوري بالوقت المتبقي، وبحل جميع الأسئلة ومراجعتها.',
+   'الالتزام بالهدوء التام، وعدم مغادرة القاعة إلا بإذن.',
+   'متابعة من أنهى مبكرًا وحثّه على المراجعة دون استعجال.',
+   'توقيع '+g('الطالب','الطالبة')+' عند التسليم مع كتابة زمن الخروج لتوثيق الاستلام.',
+   'جمع أوراق الاختبار من الجميع قبل مغادرة اللجنة، مع الحفاظ على ترتيبها.'])},
+
+ {id:'wa',ty:'msg',a:'pa',tag:'رسائل جاهزة',ic:'mail',t:'رسائل واتساب لأولياء الأمور',b:()=>`<div class="qa">
+  <div><b>إعلان موعد الاختبارات</b>ولي الأمر الكريم، تبدأ الاختبارات المركزية ${g('لابنكم','لابنتكم')} يوم ........ الموافق ........، في مواد: ........ (حسب جدول الصف). نأمل متابعة الجدول وتهيئة جو هادئ للمراجعة. شاكرين تعاونكم.</div>
+  <div><b>تذكير قبل يوم الاختبار</b>نذكّركم باختبار مادة ........ غدًا. نرجو الحرص على نوم ${g('ابنكم','ابنتكم')} مبكرًا، وتناول فطور خفيف، والحضور قبل الموعد بخمس عشرة دقيقة مع الأدوات: قلم رصاص، ممحاة، مسطرة.</div>
+  <div><b>صباح يوم الاختبار</b>صباح الخير والتوفيق 🌿 اليوم اختبار ........ المركزي. كلمة تشجيع منكم تصنع فرقًا كبيرًا في ثقة ${g('ابنكم','ابنتكم')}. بالتوفيق للجميع.</div>
+  <div><b>شكر بعد انتهاء الاختبارات</b>نشكر لكم تعاونكم ومتابعتكم طوال فترة الاختبارات المركزية، ونسأل الله التوفيق ${g('لأبنائنا','لبناتنا')}، وستُبلَّغون بالنتائج عبر القنوات الرسمية.</div></div>`},
+ {id:'wst',ty:'msg',a:'st',tag:'رسائل تحفيزية',ic:'star',t:g('رسائل قصيرة لطلابنا','رسائل قصيرة لطالباتنا'),b:()=>li([
+   g('أنت مستعد أكثر مما تظن، ثق بما تعلّمته.','أنتِ مستعدة أكثر مما تظنين، ثقي بما تعلّمتِه.'),
+   g('ابدأ بالسهل، وخذ نفسًا عميقًا قبل الصعب.','ابدئي بالسهل، وخذي نفسًا عميقًا قبل الصعب.'),
+   g('كل سؤال تحلّه خطوة نحو التميّز.','كل سؤال تحلّينه خطوة نحو التميّز.'),
+   g('راجع إجاباتك قبل التسليم؛ الدقيقة الأخيرة ثمينة.','راجعي إجاباتكِ قبل التسليم؛ الدقيقة الأخيرة ثمينة.'),
+   g('نفخر بك مهما كانت النتيجة، المهم أن تبذل أفضل ما لديك.','نفخر بكِ مهما كانت النتيجة، المهم أن تبذلي أفضل ما لديكِ.')])},
+ {id:'tmsg',ty:'msg',a:'sc',tag:g('رسالة إلى المعلمين','رسالة إلى المعلمات'),ic:'mail',t:g('شركاء الإنجاز: زملاؤنا المعلمون','شريكات الإنجاز: زميلاتنا المعلمات'),b:()=>`<div class="letter">
+   <p><b>${g('الزملاء الكرام','الزميلات الكريمات')}، السلام عليكم ورحمة الله وبركاته،</b></p>
+   <p>تقترب الاختبارات المركزية، ونثق بجهودكم في تغطية جميع مهارات المقرر وتهيئة ${g('طلابنا','طالباتنا')} نفسيًا وتدريبهم على نمط الأسئلة وورقة الإجابة. نرجو الالتزام بضوابط الملاحظة والتصحيح والرصد، والاستفادة من النتائج في بناء الخطط العلاجية.</p>
+   <p class="sig">${g('مدير المدرسة','مديرة المدرسة')}: ${esc(S.principal)}</p></div>`},
+ {id:'anx',dd:'gr',a:'st',tag:'توعية نفسية',ic:'heart',t:'قلق الاختبار: صديق أم عدو؟',b:()=>`
+  <p class="lead">القليل من القلق طبيعي ويزيد التركيز، أما القلق الزائد فيمكن ${g('التغلب عليه','التغلّب عليه')} بخطوات بسيطة.</p>
+  <div class="rib">علامات القلق الزائد</div>
+  <div class="tri four"><div>${svg('heart')}<span>تسارع ضربات القلب</span></div><div>${svg('moon')}<span>صعوبة النوم</span></div><div>${svg('bulb')}<span>نسيان مؤقت للمعلومات</span></div><div>${svg('x')}<span>أفكار سلبية متكررة</span></div></div>
+  <div class="rib">أربع خطوات للتهدئة</div>
+  <div class="nums">
+   <div><span class="k">01</span><b>${g('تنفّس','تنفّسي')}</b><p>شهيق ٤ ثوانٍ، حبس ٤، زفير ٦.. ${g('كرّرها','كرّريها')} ثلاث مرات.</p></div>
+   <div><span class="k">02</span><b>حديث إيجابي</b><p>«${g('ذاكرت واستعددت','ذاكرت واستعددت')}، وسأبذل أفضل ما عندي».</p></div>
+   <div><span class="k">03</span><b>${g('ابدأ بالسهل','ابدئي بالسهل')}</b><p>${g('ابدأ','ابدئي')} بالأسئلة السهلة ${g('لتكسب','لتكسبي')} الثقة.</p></div>
+   <div><span class="k">04</span><b>${g('اطلب الدعم','اطلبي الدعم')}</b><p>${g('تحدّث مع الموجّه الطلابي','تحدّثي مع الموجّهة الطلابية')} إذا زاد القلق.</p></div>
+  </div>`},
+ {id:'night',dd:'sf',a:'st',tag:'ليلة الاختبار',ic:'moon',t:g('ليلة الاختبار: افعل ولا تفعل','ليلة الاختبار: افعلي ولا تفعلي'),b:()=>`
+  <div class="dodont"><div class="do"><h4>✔ ${g('افعل','افعلي')}</h4>${li([
+   'مراجعة الملخصات والخرائط الذهنية فقط','تجهيز الأدوات: أقلام، ممحاة، مسطرة','وجبة عشاء خفيفة ومتوازنة',(P()?'النوم مبكرًا (٩–١٠ ساعات)':'النوم مبكرًا (٨–٩ ساعات)'),'قراءة أذكار النوم والتوكّل على الله'])}</div>
+  <div class="dont"><h4>✘ ${g('لا تفعل','لا تفعلي')}</h4>${li([
+   'تعلّم دروس جديدة','السهر حتى ساعات متأخرة','مشروبات الطاقة والمنبّهات',g('مقارنة نفسك بالآخرين','مقارنة نفسكِ بالأخريات'),'الجوال قبل النوم'],'no')}</div></div>`},
+ {id:'morning',dd:'rb',a:'st',tag:'يوم الاختبار',ic:'clock',t:'صباح الاختبار خطوة بخطوة',b:()=>`
+  <div class="tl">
+   <div class="st"><b>الاستيقاظ مبكرًا</b><p>${g('صلِّ الفجر','صلّي الفجر')}، ${g('واغسل وجهك','واغسلي وجهكِ')} بماء بارد لتنشيط الذهن.</p></div>
+   <div class="st"><b>فطور خفيف</b><p>بيض أو لبن مع خبز وفاكهة.. ${g('لا تذهب','لا تذهبي')} بمعدة فارغة.</p></div>
+   <div class="st"><b>الحقيبة جاهزة</b><p>أدواتك فقط، دون جوال أو أوراق غير مسموح بها.</p></div>
+   <div class="st"><b>الوصول قبل الموعد</b><p>قبل الاختبار بربع ساعة على الأقل، بهدوء ودون استعجال.</p></div>
+   <div class="st"><b>داخل اللجنة</b><p>${g('اكتب اسمك','اكتبي اسمكِ')} وبياناتك أولًا، ثم ${g('اقرأ','اقرئي')} التعليمات بعناية.</p></div>
+   <div class="st"><b>قبل التسليم</b><p>${g('راجع','راجعي')} كل الأسئلة، ${g('وتأكد','وتأكدي')} ${g('أنك لم تترك','أنكِ لم تتركي')} سؤالًا دون إجابة.</p></div>
+  </div>`},
+ {id:'qstrat',dd:'pt',a:'st',tag:'مهارات الإجابة',ic:'q',t:'استراتيجيات الإجابة حسب نوع السؤال',b:()=>`
+  <div class="nums">
+   <div><span class="k">01</span><b>اختيار من متعدد</b><p>${g('اقرأ','اقرئي')} كل الخيارات، ${g('واستبعد','واستبعدي')} الخاطئ أولًا.</p></div>
+   <div><span class="k">02</span><b>صح أو خطأ</b><p>${g('انتبه','انتبهي')} لكلمات مثل: دائمًا، أبدًا، فقط، جميع.</p></div>
+   <div><span class="k">03</span><b>أكمل الفراغ</b><p>${g('اقرأ','اقرئي')} الجملة كاملة بعد الإكمال للتأكد من المعنى.</p></div>
+   <div><span class="k">04</span><b>التعليل والمقالي</b><p>فكرة واحدة واضحة في كل سطر، مع مثال إن أمكن.</p></div>
+   <div><span class="k">05</span><b>المسائل</b><p>${g('اكتب','اكتبي')} المعطيات والقانون والخطوات والوحدة.</p></div>
+   <div><span class="k">06</span><b>النصوص والرسوم</b><p>${g('اقرأ','اقرئي')} السؤال أولًا ثم ${g('ارجع','ارجعي')} للنص أو الرسم.</p></div>
+  </div>`},
+ {id:'mistakes',dd:'sd',a:'st',tag:'تصحيح عادات',ic:'check',t:'أخطاء شائعة في المذاكرة.. وتصحيحها',b:()=>`
+  <table class="pt"><thead><tr><th>الخطأ الشائع</th><th>الصواب</th></tr></thead><tbody>
+   <tr><td>المذاكرة ليلة الاختبار فقط</td><td>مراجعة يومية قصيرة طوال الفترة</td></tr>
+   <tr><td>القراءة السلبية دون كتابة</td><td>تلخيص وأسئلة ذاتية وخرائط ذهنية</td></tr>
+   <tr><td>المذاكرة والجوال بجانبك</td><td>إبعاد الجوال وتحديد وقت للراحة</td></tr>
+   <tr><td>البدء بالمادة المحبوبة دائمًا</td><td>البدء بالأصعب والذهن صافٍ</td></tr>
+   <tr><td>الحفظ دون فهم</td><td>الفهم أولًا ثم الحفظ بالأمثلة</td></tr>
+   <tr><td>تجاهل النماذج السابقة</td><td>حل نماذج تدريبية بوقت محدد</td></tr>
+   <tr><td>السهر والمنبّهات</td><td>نوم كافٍ يثبّت المعلومات</td></tr>
+  </tbody></table>`},
+ {id:'week7',dd:'ct',a:'st',tag:'خطة مراجعة',ic:'cal',t:'الأسبوع الأخير قبل الاختبار',b:()=>`
+  <table class="pt"><thead><tr><th>اليوم</th><th>المهمة</th></tr></thead><tbody>
+   <tr><td>١</td><td contenteditable>حصر الدروس والمهارات المطلوبة</td></tr>
+   <tr><td>٢</td><td contenteditable>مراجعة الوحدة الأولى + أسئلة قصيرة</td></tr>
+   <tr><td>٣</td><td contenteditable>مراجعة الوحدة الثانية + خريطة ذهنية</td></tr>
+   <tr><td>٤</td><td contenteditable>مراجعة الوحدة الثالثة + تلخيص</td></tr>
+   <tr><td>٥</td><td contenteditable>حل نموذج اختبار كامل بوقت محدد</td></tr>
+   <tr><td>٦</td><td contenteditable>معالجة الأخطاء ونقاط الضعف</td></tr>
+   <tr><td>٧</td><td contenteditable>مراجعة خفيفة للملخصات + نوم مبكر</td></tr>
+  </tbody></table>
+  <p class="small">${g('انقر','انقري')} على أي مهمة لتعديلها حسب المادة.</p>`},
+ {id:'food',dd:'wv',a:'pa',tag:'صحة وتغذية',ic:'heart',t:'الغذاء الذكي أيام الاختبارات',b:()=>`
+  <div class="tri four"><div>${svg('star')}<span>فطور متوازن: بيض، لبن، خبز بُر</span></div><div>${svg('heart')}<span>فواكه وخضروات ملوّنة يوميًا</span></div><div>${svg('bulb')}<span>مكسرات وتمر لطاقة مستمرة</span></div><div>${svg('check')}<span>ماء كافٍ طوال اليوم</span></div></div>
+  <div class="rib">يُفضَّل تجنّبه</div>
+  ${li(['الوجبات الدسمة والمقلية قبل المذاكرة','مشروبات الطاقة والمنبّهات بكثرة','الحلويات والمشروبات الغازية','الذهاب للاختبار دون فطور'],'no')}`},
+ {id:'talk',dd:'fr',a:'pa',tag:'لأولياء الأمور',ic:'mail',t:'كلمات تبني.. وكلمات تُحبط',b:()=>`
+  <div class="dodont"><div class="do"><h4>✔ ${g('قل','قولي')}</h4>${li([
+   g('«أنا فخور بجهدك مهما كانت النتيجة»','«أنا فخورة بجهدكِ مهما كانت النتيجة»'),g('«خذ راحة قصيرة ثم أكمل»','«خذي راحة قصيرة ثم أكملي»'),g('«أنت قادر، وأنا معك»','«أنتِ قادرة، وأنا معكِ»'),g('«ماذا تحتاج لتذاكر براحة؟»','«ماذا تحتاجين لتذاكري براحة؟»'),'«الخطأ فرصة للتعلّم»'])}</div>
+  <div class="dont"><h4>✘ ${g('تجنّب','تجنّبي')}</h4>${li([
+   g('«لماذا لست مثل أخيك أو زميلك؟»','«لماذا لستِ مثل أختكِ أو زميلتكِ؟»'),g('«إن لم تنجح فلا…»','«إن لم تنجحي فلا…»'),g('«أنت دائمًا مهمل»','«أنتِ دائمًا مهملة»'),'«هذا الاختبار سيحدد مستقبلك»','التهديد والعقاب قبل الاختبار'],'no')}</div></div>
+  <div class="box"><b>تذكير:</b> كلمة تشجيع واحدة صباح الاختبار تصنع فرقًا كبيرًا في ثقة ${g('ابنك','ابنتك')}.</div>`},
+ {id:'kids',dd:'gr',a:'pa',tag:P()?'للمرحلة الابتدائية':'أفكار للأسرة',ic:'star',t:P()?g('مذاكرة ممتعة مع طفلك','مذاكرة ممتعة مع طفلتك'):'المذاكرة الجماعية في البيت',b:()=>P()?`
+  ${tiles([['جلسات قصيرة','٢٠ دقيقة مذاكرة ثم ٥ دقائق حركة أو لعب.'],['لعبة الأسئلة','بطاقات سؤال وجواب ونقاط ومكافأة بسيطة.'],[g('المعلّم الصغير','المعلّمة الصغيرة'),g('اطلب منه أن يشرح لك الدرس كأنه المعلّم.','اطلبي منها أن تشرح لكِ الدرس كأنها المعلّمة.')],['لوحة الإنجاز','ملصق نجمة لكل جلسة مكتملة.'],['القراءة بصوت','قراءة النصوص بصوت مسموع تقوّي الفهم.'],['ركن هادئ','مكان ثابت ومريح ومضاء جيدًا.']])}`:`
+  ${tiles([['جدول أسري','جدول على الثلاجة يوضّح أوقات المذاكرة والراحة.'],['وقت بلا شاشات','ساعة يومية يُغلق فيها الجميع الأجهزة.'],['اسألني','أحد الوالدين يسأل أسئلة سريعة من الملخص.'],['تشجيع الإخوة','الأخ الأكبر يساعد في مراجعة مهارة.'],['مكافأة الأسبوع','نزهة أو نشاط بعد إنجاز الخطة.'],['هدوء المنزل','تقليل الزيارات والضيوف أيام الاختبارات.']])}`},
+ {id:'tclass',dd:'mn',a:'sc',tag:g('للمعلمين','للمعلمات'),ic:'pencil',t:'التهيئة داخل الفصل قبل الاختبار',b:()=>`
+  <div class="nums">
+   <div><span class="k">01</span><b>خريطة المهارات</b><p>عرض المهارات المستهدفة ${g('للطلاب','للطالبات')} بوضوح.</p></div>
+   <div><span class="k">02</span><b>نماذج مشابهة</b><p>تدريب على أسئلة بنمط الاختبار المركزي.</p></div>
+   <div><span class="k">03</span><b>إدارة الوقت</b><p>تمارين حل بوقت محدد داخل الحصة.</p></div>
+   <div><span class="k">04</span><b>تغذية راجعة</b><p>تصحيح فوري وشرح الأخطاء الشائعة.</p></div>
+   <div><span class="k">05</span><b>علاج مبكر</b><p>مجموعات صغيرة لمن يحتاج دعمًا إضافيًا.</p></div>
+   <div><span class="k">06</span><b>رسالة طمأنة</b><p>تذكير بأن الهدف قياس التعلّم وتحسينه.</p></div>
+  </div>`},
+ {id:'pledge',ty:'msg',dd:'fr',a:'st',tag:'ميثاق شخصي',ic:'shield',t:g('ميثاقي للاستعداد','ميثاقي للاستعداد'),b:()=>`<div class="letter">
+   <p>${g('أنا الطالب','أنا الطالبة')}: ............................ ${g('الصف','الصف')}: ..........</p>
+   <p>${g('أتعهّد','أتعهّد')} أمام نفسي بأن:</p>
+   ${li([g('أراجع يوميًا وفق جدول ثابت','أراجع يوميًا وفق جدول ثابت'),'أنام مبكرًا وأبتعد عن السهر','أحضر الاختبار في موعده بأدواتي كاملة','ألتزم بالأمانة والنزاهة داخل اللجنة','أثق بنفسي وأبذل أفضل ما لدي'])}
+   <p class="sig">التوقيع: ..................</p></div>`},
+ {id:'radio',ty:'msg',dd:'cl',a:'sc',tag:'الإذاعة المدرسية',ic:'mail',t:'كلمة صباحية عن الاختبارات المركزية',b:()=>`<div class="letter">
+   <p>بسم الله، والصلاة والسلام على رسول الله..</p>
+   <p>${g('أبنائي الطلاب','بناتي الطالبات')}، ${g('زملائي المعلمين','زميلاتي المعلمات')}، صباحكم علم وأمل..</p>
+   <p>تقترب الاختبارات المركزية، وهي فرصة ${g('لكل طالب','لكل طالبة')} ليُظهر ما تعلّمه طوال الفترة. ليست غاية في ذاتها، بل مرآة تساعدنا جميعًا على معرفة مواطن القوة وتحسين ما يحتاج إلى دعم.</p>
+   <p>فلنستعد لها بالمراجعة المنتظمة، والنوم الكافي، والثقة بالله ثم بأنفسنا، ولنتذكّر أن الأمانة شرف لا يُساوَم عليه.</p>
+   <p>وفقكم الله، وجعل النجاح حليفكم.</p></div>`},
+ {id:'pthanks',ty:'msg',dd:'sf',a:'pa',tag:'بعد الاختبارات',ic:'heart',t:'رسالة شكر لأولياء الأمور',b:()=>`<div class="letter">
+   <p><b>أولياء الأمور الكرام، السلام عليكم ورحمة الله وبركاته،</b></p>
+   <p>بانتهاء الاختبارات المركزية نتقدّم إليكم بالشكر على دعمكم ${g('لأبنائكم','لبناتكم')}، وتهيئتكم الأجواء المناسبة للمذاكرة، وحرصكم على الحضور والانضباط.</p>
+   <p>ستُستثمر النتائج في بناء خطط علاجية وإثرائية تراعي احتياج كل ${g('طالب','طالبة')}، وسنتواصل معكم بما يخدم مصلحة ${g('أبنائنا','بناتنا')}.</p>
+   <p class="sig">${g('مدير المدرسة','مديرة المدرسة')}: ${esc(S.principal)}</p></div>`},
+ {id:'rollup',dd:'mo',ty:'nsh',a:'all',tag:'لوحة توعوية شاملة',ic:'target',t:'الاختبارات المركزية في لوحة واحدة',b:()=>`
+  <div class="rib">ما الاختبارات المركزية؟</div>
+  <p>اختبارات ختامية تُطبَّق على صفوف محددة من المرحلتين الابتدائية والمتوسطة في مواد دراسية أساسية، بأسئلة ذات مواصفات وضوابط موحّدة في ضوء المناهج، تُعدّ مركزيًا وفق لجان مختصة.</p>
+  <div class="rib">تهدف إلى</div>
+  ${li(['تغطية الوحدات والمهارات والمعارف المطلوبة في كامل المقرر للفترة الدراسية.','تجويد بناء الأسئلة وصياغتها.','رفع مستوى التحصيل الدراسي في نتائج الدراسات الوطنية والدولية.','تشخيص جوانب القوة والضعف في المناهج الدراسية.','مقارنة مستوى الأداء الحالي بالمستوى المطلوب بما يخدم تحسين نواتج التعلّم.'])}
+  <div class="two-col">
+   <div><div class="rib">${g('دور الطلاب','دور الطالبات')} في إنجاحها</div>${li(['الاستعداد الجيد والمذاكرة المنتظمة.','فهم أن الهدف تحسين التعلّم لا العقوبة.','الالتزام بأخلاقيات الاختبار والانضباط.','المشاركة الإيجابية في أنشطة التقويم المستمر.'])}</div>
+   <div><div class="rib">دور أولياء الأمور</div>${li(['تهيئة بيئة منزلية داعمة وهادئة للمذاكرة.','تعزيز الثقة بالنفس لدى '+g('الأبناء','البنات')+'.','التعاون مع المدرسة في المتابعة والدعم.','غرس أهمية الاختبارات مقياسًا للتطوّر لا مصدرًا للضغط.'])}</div>
+  </div>
+  <div class="rib">أثرها على نواتج التعلّم</div>
+  <div class="quad"><div><span class="n">١</span>تحسين جودة التعليم من خلال رصد الأداء بدقة.</div><div><span class="n">٢</span>رفع كفاءة ${g('المعلمين','المعلمات')} عبر تحليل النتائج وتحسين طرق التدريس.</div><div><span class="n">٣</span>توجيه البرامج التدريبية ${g('للطلاب والمعلمين','للطالبات والمعلمات')}.</div><div><span class="n">٤</span>بناء قاعدة بيانات تعليمية تساعد في تطوير المناهج.</div></div>
+  <p class="sig" contenteditable>${g('الموجّه الطلابي','الموجّهة الطلابية')}: ............................</p>`},
+ {id:'prepreport',ty:'frm',dd:'cl',a:'sc',tag:'نموذج تقرير',ic:'clip',t:'تقرير التهيئة للاختبارات المركزية',b:()=>`
+  <table class="pt rep"><thead><tr><th colspan="4">معلومات تنفيذ البرنامج</th></tr></thead><tbody>
+   <tr><th>اسم النشاط</th><td contenteditable>تهيئة ${g('الطلاب','الطالبات')} للاختبارات المركزية</td><th>المستفيدون</th><td contenteditable>${g('طلاب','طالبات')} الصفوف المستهدفة</td></tr>
+   <tr><th>عدد ${g('المشاركين','المشاركات')}</th><td contenteditable>........</td><th>تاريخ التنفيذ</th><td contenteditable>..../..../١٤٤٨هـ</td></tr>
+   <tr><th>إجمالي ${g('الطلاب','الطالبات')}</th><td contenteditable>........</td><th>${g('المنفّذ','المنفّذة')}</th><td contenteditable>........</td></tr>
+  </tbody></table>
+  <table class="pt rep"><thead><tr><th colspan="2">أهداف البرنامج</th></tr></thead><tbody>
+   <tr><td>١</td><td contenteditable>توعية ${g('الطلاب','الطالبات')} بأهمية الاختبارات المركزية ودورها في تحسين نواتج التعلّم.</td></tr>
+   <tr><td>٢</td><td contenteditable>تعريف ${g('الطلاب','الطالبات')} بآلية الاختبارات ومتطلبات الاستعداد لها.</td></tr>
+  </tbody></table>
+  <table class="pt rep"><thead><tr><th colspan="3">الإجراءات التي تمّت للتهيئة (${g('اضغط','اضغطي')} على المربع للتأشير)</th></tr></thead><tbody>
+   ${['عرض تقديمي '+g('للطلاب','للطالبات')+' وأولياء الأمور للتوعية بالاختبارات المركزية والاستعداد لها.','توزيع نشرة توعوية '+g('للطلاب','للطالبات')+' وأولياء الأمور عن الاختبارات المركزية.','طباعة لوحة (رول أب) توعوية عن الاختبارات المركزية.','إرسال رسائل توعوية لأولياء الأمور عبر قنوات التواصل.','الإجابة عن استفسارات '+g('الطلاب','الطالبات')+'.','أخرى: ........................'].map((t,i)=>`<tr><td>${i+1}</td><td><span class="chk" role="checkbox" aria-checked="false">☐</span></td><td contenteditable>${t}</td></tr>`).join('')}
+  </tbody></table>
+  <div class="rib">الشواهد</div>
+  <div class="shots">${[0,1,2,3].map(k=>`<div class="shotslot" data-shot="prepreport-${k}"><img class="shotimg" alt="" src=""><span class="shotph">＋ إضافة صورة شاهد</span></div>`).join('')}</div>
+  <div class="sigs"><p contenteditable>${g('المنفّذ','المنفّذة')}: ........................</p></div>`},
+ {id:'study',src:'moe',dd:'mo',ty:'nsh',a:'st',tag:'من نشرات وزارة التعليم',ic:'bulb',t:'قواعد الاستذكار الجيد',b:()=>`
+  <div class="rib">أولًا: قبل المذاكرة</div>
+  <ul class="ul arr"><li><i>${svg('check')}</i><span>إعداد جدول للمذاكرة اليومية.</span></li><li><i>${svg('check')}</i><span>تنظيم الوقت واختيار الوقت المناسب.</span></li><li><i>${svg('check')}</i><span>توفير العناصر والأدوات المساعدة.</span></li></ul>
+  <div class="rib">ثانيًا: أثناء المذاكرة</div>
+  <div class="tri"><div>${svg('desk')}<span>اختيار المكان المناسب</span></div><div>${svg('moon')}<span>الابتعاد عن الإجهاد والسهر</span></div><div>${svg('clock')}<span>تحديد فترات راحة لاستعادة النشاط</span></div></div>
+  <div class="rib">ثالثًا: بعد المذاكرة</div>
+  <div class="notes"><div><span class="n">01</span>المراجعة المنتظمة</div><div><span class="n">02</span>التركيز وعدم التشتت</div><div><span class="n">03</span>تعزيز الثقة بالنفس</div></div>
+  <p class="small src">المصدر: إنفوجرافيك «قواعد الاستذكار الجيد» – وزارة التعليم.</p>`},
+ {id:'family',src:'moe',dd:'mo',ty:'nsh',a:'pa',tag:'من نشرات وزارة التعليم',ic:'home',t:'دور الأسرة أثناء فترة الاختبارات',b:()=>`
+  <div class="nums">
+   <div><span class="k">01</span><b>تهيئة</b><p>الجو النفسي والاجتماعي والصحي ${g('لأبنائهم الطلاب','لبناتهم الطالبات')}.</p></div>
+   <div><span class="k">02</span><b>توفير</b><p>البيئة المنزلية المناسبة للاستذكار.</p></div>
+   <div><span class="k">03</span><b>المحافظة</b><p>على التغذية الجيدة والنوم الكافي ${g('للأبناء','للبنات')}.</p></div>
+   <div><span class="k">04</span><b>مشاركة</b><p>${g('الأبناء','البنات')} في تنظيم أوقاتهم وتعزيز الثقة في أنفسهم.</p></div>
+   <div><span class="k">05</span><b>الحرص</b><p>على جاهزية المتطلبات والأدوات اللازمة للاختبار.</p></div>
+   <div><span class="k">06</span><b>التواصل</b><p>مع ${g('الموجّه الطلابي','الموجّهة الطلابية')} حال مواجهة ${g('الأبناء','البنات')} مشكلة أثناء الاختبار.</p></div>
+  </div>
+  <p class="small src">المصدر: إنفوجرافيك «دور الأسرة أثناء فترة الاختبارات» – وزارة التعليم.</p>`},
+ {id:'moe7',src:'moe',dd:'mo',ty:'nsh',a:'st',tag:'نصائح وزارة التعليم',ic:'star',t:'سبع نصائح للاستعداد الجيد للاختبارات',b:()=>`
+  <div class="nums">
+   <div><span class="k">01</span><b>جدول زمني</b><p>${g('ضع','ضعي')} جدولًا ${g('تراجع','تراجعين')} فيه المقررات.</p></div>
+   <div><span class="k">02</span><b>خرائط ذهنية</b><p>شاملة لأقسام كل مادة.</p></div>
+   <div><span class="k">03</span><b>علامات مميزة</b><p>حول النقاط المهمة أثناء القراءة.</p></div>
+   <div><span class="k">04</span><b>اختبارات قصيرة</b><p>${g('اختبر نفسك','اختبري نفسكِ')} بأسئلة قصيرة بعد كل درس.</p></div>
+   <div><span class="k">05</span><b>مكان مناسب</b><p>هادئ، جيد الإضاءة والتهوية.</p></div>
+   <div><span class="k">06</span><b>هدوء وتأنٍّ</b><p>بلا قلق ولا توتر، ${g('وتأنَّ','وتأنَّي')} في المذاكرة.</p></div>
+   <div><span class="k">07</span><b>نوم كافٍ</b><p>فالنوم يثبّت ما ${g('تعلّمته','تعلّمتِه')}.</p></div>
+  </div>
+  <p class="small src">المصدر: نصائح وإرشادات وزارة التعليم للاستعداد الجيد للاختبارات (حسابها الرسمي).</p>`},
+ {id:'moe10',src:'moe',dd:'mo',ty:'nsh',a:'st',tag:'من نشرات وزارة التعليم',ic:'star',t:g('إرشادات قبل الاختبارات للطلاب','إرشادات قبل الاختبارات للطالبات'),b:()=>`
+  <div class="pills two">${[
+   g('احرص على المراجعة طوال العام','احرصي على المراجعة طوال العام'),
+   g('ضع نظامًا وجدولًا للمذاكرة','ضعي نظامًا وجدولًا للمذاكرة'),
+   g('اختر مكانًا مناسبًا بعيدًا عن الإزعاج','اختاري مكانًا مناسبًا بعيدًا عن الإزعاج'),
+   g('تهيّأ نفسيًا وذهنيًا للاستذكار','تهيّئي نفسيًا وذهنيًا للاستذكار'),
+   g('ابدأ بمراجعة المواد الصعبة','ابدئي بمراجعة المواد الصعبة'),
+   g('استخدم أدوات توفير الوقت بفاعلية','استخدمي أدوات توفير الوقت بفاعلية'),
+   g('تدرّب على الاختبار','تدرّبي على الاختبار'),
+   g('قم بتكوين ارتباطات ذهنية قوية','كوّني ارتباطات ذهنية قوية'),
+   g('استخدم جميع أساليب التذكّر','استخدمي جميع أساليب التذكّر'),
+   g('ذاكر في الصباح وتجنّب السهر','ذاكري في الصباح وتجنّبي السهر')
+  ].map((t,i)=>`<div><span class="n">${i+1}</span><span>${t}</span></div>`).join('')}</div>
+  <p class="small src">المصدر: إنفوجرافيك «إرشادات قبل الاختبارات للطلاب والطالبات» – وزارة التعليم (@moe_gov_sa).</p>`},
+ {id:'moe5',src:'moe',dd:'mo',ty:'nsh',a:'pa',tag:'من نشرات وزارة التعليم',ic:'people',t:'إرشادات قبل الاختبارات لولي الأمر',b:()=>`
+  <div class="pills stair">${[
+   'هيّئ المكان المناسب '+g('لأبنائك','لبناتك'),
+   'ساعدهم في إعداد نظام للاستذكار',
+   'تجنّب مقارنة '+g('الأبناء','البنات')+' بغيرهم',
+   'ابتعد عن إشاعة الخوف والقلق',
+   'وفّر لهم الغذاء الصحي والمتوازن'
+  ].map((t,i)=>`<div style="margin-inline-start:${i*14}px"><span class="n">${i+1}</span><span>${t}</span></div>`).join('')}</div>
+  <p class="small src">المصدر: إنفوجرافيك «إرشادات قبل الاختبارات لولي الأمر» – وزارة التعليم (@moe_gov_sa).</p>`},
+ {id:'moe8d',src:'moe',dd:'mo',ty:'nsh',a:'st',tag:'من نشرات وزارة التعليم',ic:'pencil',t:g('إرشادات أثناء الاختبارات للطلاب','إرشادات أثناء الاختبارات للطالبات'),b:()=>`
+  <div class="pills two">${[
+   g('قبل الاختبار لا تحاول تعلّم شيء جديد','قبل الاختبار لا تحاولي تعلّم شيء جديد'),
+   g('تأكد من زمان ومكان الاختبار','تأكدي من زمان ومكان الاختبار'),
+   g('استعن بالله وتوكّل عليه','استعيني بالله وتوكّلي عليه'),
+   g('حافظ على انضباطك','حافظي على انضباطكِ'),
+   g('اقرأ كل سؤال بعناية بالغة','اقرئي كل سؤال بعناية بالغة'),
+   g('أجب على الأسئلة السهلة أولًا','أجيبي على الأسئلة السهلة أولًا'),
+   g('لا تتوقف عند الأسئلة الصعبة','لا تتوقفي عند الأسئلة الصعبة'),
+   g('راجع إجاباتك بعد الانتهاء','راجعي إجاباتكِ بعد الانتهاء')
+  ].map((t,i)=>`<div><span class="n">${i+1}</span><span>${t}</span></div>`).join('')}</div>
+  <p class="small src">المصدر: إنفوجرافيك «إرشادات أثناء الاختبارات للطلاب والطالبات» – وزارة التعليم (@moe_gov_sa).</p>`},
+ {id:'moe5a',src:'moe',dd:'mo',ty:'nsh',a:'pa',tag:'من نشرات وزارة التعليم',ic:'heart',t:'إرشادات بعد الاختبارات لولي الأمر',b:()=>`
+  <div class="pills stair">${[
+   'احرص على عودتهم للمنزل مباشرة بعد الاختبار',
+   'استخدم المكافآت كمحفّزات مختلفة',
+   'لا تحكم على '+g('أبنائك','بناتك')+' من خلال نتيجة اختبار واحد',
+   'امدحهم عند النجاح',
+   'خطّط لأنشطة مفيدة لهم بعد الاختبارات'
+  ].map((t,i)=>`<div style="margin-inline-start:${i*14}px"><span class="n">${i+1}</span><span>${t}</span></div>`).join('')}</div>
+  <p class="small src">المصدر: إنفوجرافيك «إرشادات بعد الاختبارات لولي الأمر» – وزارة التعليم (@moe_gov_sa).</p>`},
+ {id:'moe4h',src:'moe',dd:'mo',ty:'nsh',a:'st',tag:'من نشرات وزارة التعليم',ic:'target',t:'نستعد لأداء الاختبارات الحضورية بتفوّق',b:()=>`
+  <div class="vrows">${[['نحافظ على','النوم الجيّد'],['نلتزم','بالغذاء الصحي'],['نعمل على','تنظيم الوقت'],['نتيح','البيئة المناسبة للاستذكار']].map((x,i)=>`<div><span class="k">${i+1}</span><b>${x[0]}</b><span>${x[1]}</span></div>`).join('')}</div>
+  <p class="small src">المصدر: إنفوجرافيك «نستعد لأداء الاختبارات الحضورية بتفوّق» – وزارة التعليم (moe.gov.sa).</p>`},
+ {id:'moe12',src:'moe',dd:'mo',ty:'nsh',a:'sc',tag:'الإدارة العامة للإرشاد الطلابي',ic:'people',t:g('دور الموجّه الطلابي في التهيئة للاختبارات','دور الموجّهة الطلابية في التهيئة للاختبارات'),b:()=>`
+  <div class="zig">${[
+   'إقامة برامج التهيئة للاختبارات.',
+   'تحفيز '+g('الطلاب','الطالبات')+' وبثّ روح المنافسة بينهم وزيادة دافعية التعلّم لديهم.',
+   'تنفيذ جلسات إرشاد جمعي لتكوين اتجاهات إيجابية نحو الاختبارات.',
+   'تنفيذ جلسات إرشاد فردي حسب احتياج الحالة.',
+   'تفعيل استراتيجية التعزيز بشكل مكثّف مع الحالات المتأخرة دراسيًا للرفع من مستوى التحصيل.',
+   'تمكين '+g('الطلاب','الطالبات')+' من الأدوات التي تساعدهم على دخول الاختبارات بثقة وتُبعد عنهم التوتر والقلق.',
+   'المرور على لجان الاختبار وتلمّس الاحتياجات النفسية، وبعث الاستقرار والاطمئنان.',
+   'توعية '+g('الطلاب','الطالبات')+' بأهمية الانضباط وعدم الغياب.',
+   'متابعة مستوى التقويم من بداية العام الدراسي إلى نهايته.',
+   'توعية الأسر بالطرق التربوية للتعامل مع '+g('أبنائهم','بناتهم')+' في مرحلة ما قبل الاختبارات.',
+   'توعية '+g('المعلمين','المعلمات')+' بأدوارهم في التهيئة قبل الاختبارات.',
+   'توظيف الهاتف الإرشادي للاستشارات التربوية والنفسية '+g('للطلاب','للطالبات')+' وأولياء الأمور قبل الاختبارات.'
+  ].map((t,i)=>`<div><span class="n">${i+1}</span><p>${t}</p></div>`).join('')}</div>
+  <p class="small src">المصدر: وزارة التعليم – الإدارة العامة للإرشاد الطلابي، «دور المرشد الطلابي في التهيئة للاختبارات».</p>`},
+ {id:'moe4',src:'moe',dd:'mo',ty:'nsh',a:'sc',tag:'توجيهات وزارة التعليم',ic:'shield',t:'أربعة محاور لاستعداد الطلبة للاختبارات',b:()=>`
+  <div class="tri four"><div>${svg('clock')}<span>تنظيم الوقت</span></div><div>${svg('desk')}<span>بيئة مناسبة للاستذكار</span></div><div>${svg('pencil')}<span>التدريب على اختبارات مشابهة</span></div><div>${svg('people')}<span>الشراكة مع الأسرة وأولياء الأمور</span></div></div>
+  <div class="rib">بيئة اختبار إيجابية</div>
+  <p>تؤكد الوزارة أهمية توفير بيئة إيجابية خالية من الضغوط النفسية وداعمة ${g('للطلاب','للطالبات')} أثناء أداء الاختبارات.</p>
+  <div class="rib">نتائج الاختبارات المركزية</div>
+  <p>تقدّم مؤشرات علمية وموضوعية عن مستويات ${g('الطلاب','الطالبات')}، يُستفاد منها في تحسين التعليم والتعلّم.</p>
+  <p class="small src">المصدر: أخبار وتوجيهات وزارة التعليم (moe.gov.sa).</p>`},
+ {id:'faq',a:'pa',tag:'أسئلة شائعة',ic:'q',t:'أسئلة تتكرر.. وإجاباتها',b:()=>`<div class="qa">
+  <div><b>هل الاختبار المركزي اختبار إضافي؟</b>لا، يُطبَّق ضمن اختبارات نهاية الفترة الدراسية في المواد المستهدفة.</div>
+  <div><b>من أين تأتي الأسئلة؟</b>من المقرر الدراسي كاملًا، وتُبنى وفق جداول مواصفات محددة.</div>
+  <div><b>من يصحّح الإجابات؟</b>فرق التصحيح والرصد في المدرسة، وتُراجَع عيّنة عشوائية من الأوراق من قبل إدارة التعليم.</div>
+  <div><b>كيف ${g('يستعد ابني','تستعد ابنتي')}؟</b>بالمراجعة المنتظمة وحل النماذج التدريبية، والنوم الكافي قبل الاختبار.</div>
+  <div><b>هل يمكن تقديم الاختبار أو تأجيله؟</b>يُمنع إلا بقرار رسمي، والغائب بعذر مقبول ${g('يدخل','تدخل')} الاختبار البديل في موعده المحدد.</div>
+  <div><b>لمن أوجّه استفساري؟</b>${g('لمعلم المادة أو الموجّه الطلابي','لمعلمة المادة أو الموجّهة الطلابية')} في المدرسة.</div></div>`}
+];
+
+let custom=[];
+try{custom=JSON.parse(localStorage.getItem('ceCustom')||'[]')}catch(e){}
+const saveC=()=>{try{localStorage.setItem('ceCustom',JSON.stringify(custom))}catch(e){}mark()};
+let edits={};
+try{edits=JSON.parse(localStorage.getItem('ceEdits')||'{}')}catch(e){}
+const saveE=()=>{try{localStorage.setItem('ceEdits',JSON.stringify(edits))}catch(e){}mark()};
+const ekey=c=>S.g+S.s+':'+c.id;
+function keepEdit(c){
+  if(!c||!c.id||/^card-c\d/.test(c.id))return;
+  const h=c.querySelector('h2'),b=c.querySelector('.bd'),t=c.querySelector('.tag'),l=c.querySelector('.hd .l');
+  edits[ekey(c)]={h:h?h.innerHTML:'',b:b?b.innerHTML.replace(/(<img class="shotimg"[^>]*?) src="data:[^"]*"/g,'$1 src=""'):'',t:t?t.innerHTML:'',l:S.off&&l?l.innerHTML:''};saveE();
+}
+function applyEdits(){
+  setTimeout(fillShots,0);
+  document.querySelectorAll('.card').forEach(c=>{const e=edits[ekey(c)];if(!e)return;
+    const h=c.querySelector('h2'),b=c.querySelector('.bd'),t=c.querySelector('.tag'),l=c.querySelector('.hd .l');
+    if(h&&e.h)h.innerHTML=e.h;if(b&&e.b)b.innerHTML=e.b;if(t&&e.t)t.innerHTML=e.t;if(l&&e.l&&S.off)l.innerHTML=e.l});
+}
+let eT=null;
+document.addEventListener('input',e=>{const c=e.target.closest&&e.target.closest('.card');if(!c)return;clearTimeout(eT);eT=setTimeout(()=>keepEdit(c),400)});
+let filt='all',fA='all',fT='all',fC='';
+let SH={};try{SH=JSON.parse(localStorage.getItem('ceShots')||'{}')}catch(e){}
+function fillShots(){document.querySelectorAll('.shotslot').forEach(sl=>{const v=SH[sl.dataset.shot]||'';const im=sl.querySelector('img');if(im){if(v)im.src=v;else im.removeAttribute('src')}sl.classList.toggle('has',!!v)})}
+const shotIn=document.createElement('input');shotIn.type='file';shotIn.accept='image/*';shotIn.hidden=true;document.body.appendChild(shotIn);let shotK='';
+shotIn.addEventListener('change',()=>{const f=shotIn.files&&shotIn.files[0];shotIn.value='';if(!f)return;const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const M=900,k=Math.min(1,M/Math.max(im.width,im.height));const cv=document.createElement('canvas');cv.width=Math.round(im.width*k);cv.height=Math.round(im.height*k);cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);SH[shotK]=cv.toDataURL('image/jpeg',.78);try{localStorage.setItem('ceShots',JSON.stringify(SH))}catch(e){delete SH[shotK];toast(g('مساحة الحفظ ممتلئة؛ احذف صورًا أخرى أولًا','مساحة الحفظ ممتلئة؛ احذفي صورًا أخرى أولًا'))}fillShots();mark()};im.src=rd.result};rd.readAsDataURL(f)});
+document.addEventListener('click',e=>{
+  const sl=e.target.closest&&e.target.closest('.shotslot');
+  if(sl){if(sl.classList.contains('has')&&e.target.closest('.shotx')){delete SH[sl.dataset.shot];try{localStorage.setItem('ceShots',JSON.stringify(SH))}catch(err){}fillShots();return}shotK=sl.dataset.shot;shotIn.click();return}
+  const ck=e.target.closest&&e.target.closest('.chk');
+  if(ck){const on=ck.textContent.trim()==='☐';ck.textContent=on?'☑':'☐';ck.setAttribute('aria-checked',on);const c=ck.closest('.card');if(c)keepEdit(c)}
+});
+
+function cardHTML(c,i,isC){
+  const lk=lookOf({id:'card-'+c.id,dataset:{dd:c.dd||''}}),pal=lk.pal;
+  return `<div class="cell" data-a="${c.a}" data-ty="${c.ty||'inf'}" data-src="${c.src||''}"><article class="card${pal.moe?' moe':''} d-${lk.d}" data-dd="${c.dd||''}" id="card-${c.id}" style="--a:${pal.a};--b:${pal.b};--c:${pal.c}">
+   <span class="dot" style="width:180px;height:180px;left:-60px;top:130px"></span><span class="dot" style="width:110px;height:110px;right:-40px;bottom:60px"></span>
+   <div class="hd"><div class="r"><div>المملكة العربية السعودية</div><div>وزارة التعليم</div><div data-k="dept"></div><div data-k="school"></div></div>
+    <div class="mid">${S.off?'<div class="bs">بسم الله الرحمن الرحيم</div>':''}<div class="seal img${S.logo?'':' moe'}">${S.logo?'<img alt="الشعار" src="'+S.logo+'">':'<img class="lw" alt="وزارة التعليم" src="moe-white.png"><img class="lc" alt="وزارة التعليم" src="moe-color.png">'}</div></div>
+    ${S.off?'<div class="l"><div contenteditable>الرقم: ..........</div><div contenteditable>التاريخ: ..........</div><div contenteditable>المرفقات: ..........</div></div>':'<div class="l"><div data-k="year"></div><div data-k="term"></div><div>الاختبارات المركزية</div></div>'}</div>
+   <div class="ti"><div class="ic${(LK[c.id]||{}).ic==='none'?' noic':''}" data-icpick="${c.id}" data-def="${c.ic}" title="اضغط لتغيير الأيقونة">${icOf(c.id,c.ic)}</div><div><span class="tag" contenteditable>${c.tag}</span><h2 contenteditable ${isC?`data-ci="${i}" data-f="t"`:''}>${c.t}</h2></div></div>
+   <div class="bd" contenteditable ${isC?`data-ci="${i}" data-f="b"`:''}>${c.b()}</div>
+   <div class="ft"><span><span data-k="ptitle"></span>: <span data-k="principal"></span></span><span class="cr" data-k="credit"></span></div>
+  </article>
+  <div class="tools"><button data-pdf="card-${c.id}">طباعة PDF</button><button data-word="card-${c.id}">تنزيل Word</button><button data-ppt="card-${c.id}">PowerPoint</button><button data-img="card-${c.id}">حفظ كصورة</button><button data-copy="card-${c.id}">نسخ النص</button><button data-look="${c.id}" class="lookb">🎨 لون وتصميم البطاقة</button>${isC?`<button class="del" data-del="${i}">حذف البطاقة</button>`:''}</div></div>`;
+}
+function planBody(){
+  const R=g('مدير المدرسة','مديرة المدرسة'),W=g('وكيل الشؤون التعليمية','وكيلة الشؤون التعليمية'),M=g('الموجّه الطلابي','الموجّهة الطلابية'),T=g('معلمو المواد المستهدفة','معلمات المواد المستهدفة'),L='لجنة التحصيل الدراسي',K=g('مسؤول الكنترول','مسؤولة الكنترول'),st=g('الطلاب','الطالبات');
+  const PH=[
+   ['المرحلة الأولى: الاستعداد المبكر',[
+    ['تشكيل لجنة التحصيل الدراسي وفرق العمل وتوزيع المهام بقرار مكتوب.',R,'بداية الخطة','قرار التشكيل'],
+    ['تشكيل لجان الاختبارات الفرعية (التحكم والضبط، الإشراف والملاحظة، التصحيح والمراجعة، الرصد وإخراج النتائج) ولجنة التوجيه الطلابي.',R,'بداية الخطة','قرار التشكيل (نموذج 53)'],
+    ['تحديد احتياجات المدرسة وتشخيص واقعها فيما يتعلق بالاختبارات المركزية، وتضمينها في خطة التحسين المدرسية.',L,'بداية الخطة','خطة التحسين'],
+    ['حثّ '+T.replace('معلمو','معلمي')+' على تعزيز مهارات التفكير العليا والفهم القرائي، وتنويع استراتيجيات التدريس.',W,'مستمر','زيارات صفية'],
+    ['التأكد من إنهاء المقررات في وقتها حسب الخطة الدراسية، وتوقيع جميع '+g('المعلمين','المعلمات')+' بالانتهاء من المنهج.',W,'قبل الاختبار','بيان التوقيع'],
+    ['الاستفادة من خدمات دعم التميّز المدرسي وطلب الدعم عند الحاجة.',R,'عند الحاجة','مخاطبات الدعم'],
+    ['اجتماع اللجنة لدراسة إطار الاختبارات المركزية وتعميم إدارة التعليم والتأكيد على السرية.',L,'بداية الخطة','محضر الاجتماع'],
+    ['متابعة تغطية جميع وحدات المقرر ومهاراته في المواد المستهدفة.',W,'مستمر','تقرير المتابعة'],
+    ['توعية '+st+' وأولياء الأمور بأهمية الاختبارات (إنفوجرافيك، رسائل، إذاعة، مجلس أولياء الأمور) مع الإعلان المسبق للجدول.',M,'قبل الاختبار بأسبوعين','صور ورسائل التواصل'],
+    ['تنفيذ خطة التهيئة النفسية ومهارات الاستذكار والتغلب على القلق.',M,'قبل الاختبار بأسبوعين','تقرير التوجيه'],
+    ['اختبارات تجريبية بنمط الاختبار المركزي والتدريب على ورقة الإجابة.',T,'قبل الاختبار بأسبوع','نماذج ونتائج'],
+    ['حصص مراجعة ومعالجة للمتعثرين في ضوء نتائج الاختبارات التجريبية.',T,'الأسبوع السابق للاختبار','كشوف المتابعة'],
+    ['تجهيز القاعات وأرقام الجلوس وجداول الملاحظة والاحتياط.',K,'قبل الاختبار بثلاثة أيام','جداول الملاحظة'],
+    ['طباعة نماذج الأسئلة من نظام «اختبار» بعدد '+st+' فور اعتمادها، وحفظها بسرية تامة.',R+' و'+L,'فور اعتماد النماذج','محضر الاستلام'],
+    ['تصوير الأسئلة داخل المدرسة فقط، وتظريفها في ظروف رسمية محكمة، وحفظها في خزانة آمنة بإدارة المدرسة.',R,'قبل الاختبار','سجل الحفظ'],
+    ['تثبيت أرقام الجلوس واللوحات الإرشادية، واستبعاد الوسائل التعليمية من القاعات، وتزويد كل لجنة بالجداول والكشوف.','لجنة التحكم والضبط','قبل الاختبار بيوم','صور القاعات']]],
+   ['المرحلة الثانية: التطبيق',[
+    ['فتح مظاريف الأسئلة وتوزيعها على القاعات في التوقيت الموحّد.',K,'يوم الاختبار','سجل التسليم'],
+    ['متابعة سير الاختبار وتطبيق الضوابط وتوفير البيئة الهادئة.',g('الملاحظون','الملاحظات'),'يوم الاختبار','كشف الحضور'],
+    ['تنفيذ برنامج اليوم الدراسي بعد الاختبار: حصص إثرائية وعلاجية فردية وجماعية.',W,'أيام الاختبارات','جدول اليوم الدراسي'],
+    ['توزيع كشوف تسليم أوراق الإجابة بعد انقضاء نصف زمن الاختبار، وحصر الغائبين والتواصل مع المتأخرين.','لجنة الإشراف والملاحظة','يوم الاختبار','كشف الغياب'],
+    ['إعداد محضر رسمي عند أي إخلال بسرية الأسئلة أو سير الاختبار.','لجنة الإشراف والملاحظة','عند الحاجة','المحضر (نموذج 55)'],
+    ['في حال تسرّب الأسئلة: طلب الأسئلة البديلة من اللجنة الإشرافية بإدارة التعليم، وتطبيق الإجراءات النظامية بحق المتسبب.',R,'فورًا عند الحاجة','مخاطبة اللجنة الإشرافية'],
+    ['استلام أوراق الإجابة ومطابقتها بالكشوف وحفظها في مظاريف مغلقة.',K,'بعد كل اختبار','محضر الاستلام']]],
+   ['المرحلة الثالثة: الرصد والتحليل',[
+    ['التصحيح وفق نموذج الإجابة المعتمد والمراجعة والتدقيق.',g('فرق التصحيح','فرق التصحيح'),'حسب جدول الكنترول','أوراق مصححة'],
+    ['رصد الدرجات في نظام «نور» ومراجعتها وحفظ النتائج ورقيًا وإلكترونيًا.',g('لجنة الرصد','لجنة الرصد'),'بعد التصحيح','قوائم الرصد'],
+    ['تحليل النتائج وتحديد جوانب القوة والاحتياج لكل مادة ومهارة.',L+' و'+T,'أسبوع بعد الرصد','تقرير التحليل'],
+    ['بناء خطط علاجية وإثرائية وتطوير الممارسات التدريسية في ضوء النتائج.',T,'الفترة التالية','الخطط العلاجية'],
+    ['الرفع بنتائج تحليل الاختبارات للجنة الفنية بإدارة التعليم، وحفظ أوراق الإجابات وقوائم الرصد لتسليمها للجنة الإشرافية عند الحاجة.',L,'بعد التحليل','خطاب الرفع'],
+    ['رفع تقرير ختامي بالتغذية الراجعة والتوصيات لإدارة التعليم.',R,'نهاية الخطة','التقرير الختامي']]]];
+  let n=0;
+  const rows=PH.map(([h,a])=>`<tr class="ph"><td colspan="5">${h}</td></tr>`+a.map(r=>`<tr><td>${++n}</td><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')).join('');
+  return `<p class="lead">خطة تنفيذية لتطبيق الاختبارات المركزية في <b data-k="school"></b> خلال <span data-k="term"></span> – <span data-k="year"></span>، وفق إطار الاختبارات المركزية وتعميم إدارة التعليم.</p>
+  <h3 class="h3">أولًا: أهداف الخطة ومؤشرات تحققها</h3>
+  ${tiles([['تطبيق منضبط','تنفيذ الاختبارات في مواعيدها الموحدة وفق الضوابط دون ملحوظات.'],['تهيئة شاملة','وصول رسائل التوعية إلى جميع '+st+' وأسرهم.'],['سرية وموثوقية','حفظ النماذج وأوراق الإجابة ودقة التصحيح والرصد.'],['تحسين النواتج','ارتفاع نسب الإتقان وبناء خطط علاجية من النتائج.']])}
+  <h3 class="h3">ثانيًا: فريق العمل (لجنة التحصيل الدراسي)</h3>
+  <div class="scroll"><table class="pt3"><thead><tr><th>م</th><th>الصفة</th><th>الاسم</th><th>المهمة</th></tr></thead><tbody>
+   <tr><td>1</td><td>${R} (رئيس اللجنة)</td><td data-k="principal"></td><td>الإشراف العام واعتماد الإجراءات واستلام النماذج</td></tr>
+   <tr><td>2</td><td>${W}</td><td>........</td><td>متابعة تغطية المقرر واليوم الدراسي أثناء الاختبارات</td></tr>
+   <tr><td>3</td><td>${M}</td><td>........</td><td>التهيئة النفسية والتواصل مع الأسر</td></tr>
+   <tr><td>4</td><td>${K}</td><td>........</td><td>القاعات وأرقام الجلوس وحفظ الأوراق</td></tr>
+   <tr><td>5</td><td>${T}</td><td>........</td><td>المراجعة والاختبارات التجريبية والتصحيح والتحليل</td></tr>
+  </tbody></table></div>
+  <h3 class="h3">ثالثًا: الإجراءات التنفيذية</h3>
+  <div class="scroll"><table class="pt3" id="phaseT"><thead><tr><th>م</th><th>الإجراء</th><th>المسؤول</th><th>التوقيت</th><th>الشاهد</th></tr></thead><tbody>${rows}</tbody></table></div>
+  <h3 class="h3">رابعًا: جدول تطبيق الاختبارات المركزية</h3>
+  <div class="scroll"><table class="pt"><thead><tr><th>اليوم</th><th>التاريخ</th><th>المادة</th><th>الصف</th><th>الزمن</th></tr></thead><tbody>${planRows()}</tbody></table></div>
+  <p class="small">* الأيام والأزمنة نموذج للاسترشاد؛ عبّئيها وفق تعميم إدارة التعليم.</p>
+  <h3 class="h3">خامسًا: مهام لجنة التحصيل الدراسي وفق دليل الوزارة</h3>
+  <div class="scroll"><table class="pt3"><thead><tr><th>م</th><th>المهمة</th><th>حالة التنفيذ</th></tr></thead><tbody>${['تجهيز قاعات الاختبار وتهيئة كافة الظروف المناسبة للتطبيق.','المسؤولية المباشرة عن تطبيق ضوابط تنظيم أعمال الاختبارات، والتزام المدرسة بها.','طباعة وحفظ نماذج الأسئلة من نظام «اختبار» بعدد '+st+'، قبل موعد الاختبار فور اعتمادها في النظام.','تشكيل فرق للتصحيح والمراجعة والرصد.','حفظ أوراق الإجابات وقوائم الرصد، وتسليمها للجنة الإشرافية في حال الحاجة إليها.'].map((t,i)=>`<tr><td>${i+1}</td><td>${t}</td><td style="text-align:center">☐ نُفّذ</td></tr>`).join('')}</tbody></table></div>
+  <h3 class="h3">سادسًا: اللجان الفرعية للاختبارات</h3>
+  <div class="scroll"><table class="pt3"><thead><tr><th>م</th><th>اللجنة</th><th>الرئيس</th><th>أبرز المهام</th><th>الأعضاء</th></tr></thead><tbody>
+   <tr><td>1</td><td>التحكم والضبط</td><td>${g('وكيل الشؤون المدرسية','وكيلة الشؤون المدرسية')}</td><td>توزيع اللجان وأرقام الجلوس، استلام أوراق الإجابة وتسليمها للتصحيح، مطابقة الدرجات وحفظ كشوف الرصد.</td><td>........</td></tr>
+   <tr><td>2</td><td>الإشراف والملاحظة</td><td>${g('وكيل شؤون الطلاب','وكيلة شؤون الطالبات')}</td><td>جداول الملاحظة والبديل، فتح ظروف الأسئلة وتوزيعها، متابعة الغياب وسير الاختبار، المحاضر الرسمية.</td><td>........</td></tr>
+   <tr><td>3</td><td>التصحيح والمراجعة والتدقيق</td><td>${W}</td><td>تسليم الأوراق مع نماذج الإجابة للمصححين حسب التخصص، التصحيح بالقلم الأحمر والتدقيق بلون مغاير مع التوقيع.</td><td>........</td></tr>
+   <tr><td>4</td><td>الرصد وإخراج النتائج</td><td>${W}</td><td>استخراج النتائج من النظام، تعديل أخطاء الرصد بمشاركة المعلم، طباعة المبيّضة وحفظها عهدة.</td><td>........</td></tr>
+  </tbody></table></div>
+  <p class="small">* المصدر: دليل الاختبارات – الأسس الفنية والعمليات الإجرائية، الفصل الخامس.</p>
+  <h3 class="h3">سابعًا: محتويات ملف الاختبارات المركزية بالمدرسة</h3>
+  <div class="scroll"><table class="pt3"><thead><tr><th>م</th><th>المحتوى</th><th>الحالة</th></tr></thead><tbody>${['تعميم مدير عام التعليم بشأن تطبيق الاختبارات المركزية (رقم ........ وتاريخ ........).','جدول الاختبارات حسب التعميم الرسمي المعتمد.','بيان باجتماع لجنة التحصيل الدراسي بالمدرسة.','بيان باجتماع لجنة التوجيه الطلابي بالمدرسة.','قرار تشكيل لجان الاختبارات الفرعية (نموذج 53).','محضر فتح مظروف الأسئلة (نموذج 54).','محضر مخالفات الأنظمة والتعليمات (نموذج 55).','كشف غياب '+st+' عن الاختبار (نموذج 56).','كشف تسليم أوراق الإجابة (نموذج 57).','بيان تسليم واستلام أوراق إجابات الاختبار (نموذج 58).','استمارة تعديل درجة (نموذج 59).','بيان اجتماع إدارة المدرسة مع '+g('المعلمين','المعلمات')+' متضمنًا التوصيات بأهمية الاختبارات المركزية ودور '+g('المعلم','المعلمة')+'.','بيان توقيع '+g('المعلمين','المعلمات')+' بالانتهاء من المنهج الدراسي وشرحه كاملًا.'].map((t,i)=>`<tr><td>${i+1}</td><td>${t}</td><td style="text-align:center">☐ مرفق</td></tr>`).join('')}</tbody></table></div>
+  <p class="small">* أرقام النماذج من الدليل الإجرائي لمدارس التعليم العام – الإصدار الثالث.</p>
+  <div class="sgn"><div>${W}<br>........</div><div>${M}<br>........</div><div>${R}<br><span data-k="principal"></span></div></div>`;
+}
+function renderPlan(){
+  $('#planDoc').innerHTML=cardHTML({id:'plandoc',a:'plan',tag:'خطة تنفيذية',ic:'cal',t:'خطة الاختبارات المركزية',b:planBody},0,false)+'<button class="addrow" id="addRow">＋ إضافة إجراء إلى الخطة</button>';
+}
+function render(){
+  const base=CARDS().map((c,i)=>cardHTML(c,i,false));
+  const cu=custom.map((c,i)=>cardHTML({id:'c'+i,a:'all',tag:'بطاقة خاصة',ic:'note',t:esc(c.t),b:()=>c.b},i,true));
+  $('#grid').innerHTML=base.concat(cu).join('');
+  renderPlan();applyEdits();fill();applyFilter();if(window.CELog)CELog.render();if(typeof renderExam2==='function'&&$('#examBox'))try{renderExam2()}catch(e){}
+}
+function fill(){
+  const v={dept:S.dept,school:S.school,principal:S.principal,year:S.year,term:S.term,credit:S.showCredit?S.credit:'',ptitle:g('مدير المدرسة','مديرة المدرسة')};
+  document.querySelectorAll('[data-k]').forEach(el=>{el.textContent=v[el.dataset.k]||''});
+}
+function paint(){
+  document.querySelectorAll('.card').forEach(c=>{const lk=lookOf(c),pal=lk.pal;c.classList.toggle('moe',!!pal.moe);DESK.forEach(k=>c.classList.remove(k));c.classList.add('d-'+lk.d);c.style.setProperty('--a',pal.a);c.style.setProperty('--b',pal.b);c.style.setProperty('--c',pal.c)});
+  document.querySelectorAll('#pal button,#pal2 button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.p)===String(S.p)));
+  document.querySelectorAll('#des2,#des').forEach(x=>x.value=S.d||'cl');
+  document.querySelectorAll('.lkp').forEach(pn=>{const o=LK[pn.dataset.id]||{};pn.querySelectorAll('[data-lp]').forEach(b=>b.setAttribute('aria-pressed',o.p!=null&&String(b.dataset.lp)===String(o.p)));const ds=pn.querySelector('.ldsel');if(ds)ds.value=o.d||''});
+  const n=Object.keys(LK).length;const rs=document.getElementById('lkReset');if(rs){rs.hidden=!n;rs.textContent='توحيد كل البطاقات ('+n+' مخصّصة)'}
+}
+function applyFilter(){
+  let n=0;const opts=[];
+  document.querySelectorAll('#grid .cell').forEach(c=>{
+    const okA=fA==='all'||c.dataset.a===fA||c.dataset.a==='all';
+    const okT=fT==='all'||(fT==='moe'?c.dataset.src==='moe':c.dataset.ty===fT);
+    const card=c.querySelector('.card');const ok=okA&&okT;
+    if(ok&&card){const h=card.querySelector('h2');opts.push([card.id,(h?h.textContent:card.id).trim()])}
+    const show=ok&&(!fC||(card&&card.id===fC));c.hidden=!show;if(show)n++});
+  const sel=document.getElementById('fCard');if(sel){if(fC&&!opts.some(o=>o[0]===fC))fC='';sel.innerHTML='<option value="">عرض كل البطاقات المطابقة ('+opts.length+')</option>'+opts.map((o,i)=>`<option value="${o[0]}">${i+1}. ${esc(o[1])}</option>`).join('');sel.value=fC}
+  const fa=document.getElementById('fAud'),ft=document.getElementById('fType');if(fa)fa.value=fA;if(ft)ft.value=fT;
+  const rs=document.getElementById('fReset');if(rs)rs.hidden=fA==='all'&&fT==='all'&&!fC;
+  $('#count').textContent=n+' بطاقة';
+}
+function segs(){
+  document.querySelectorAll('#gSeg button,#gSeg2 button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.g));
+  document.querySelectorAll('#sSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===S.s));
+}
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),1800)};
+
+const swH=(attr)=>PAL.map((p,i)=>`<button ${attr}="${i}" style="background:linear-gradient(135deg,${p.a} 55%,${p.c} 55%)" title="${p.n}" aria-label="لون ${p.n}"></button>`).join('');
+$('#pal').innerHTML=swH('data-p');$('#pal2').innerHTML=swH('data-p')+`<button data-p="cu" class="cuSw" title="لونك الخاص" aria-label="لونك الخاص">✎</button>`;
+$('#des').innerHTML=$('#des2').innerHTML=DES.map(d=>`<option value="${d.k}">${d.n}</option>`).join('');
+function cuPaint(){const u=S.cu||{a:'#15445A',c:'#07A869'};$('#cuA').value=u.a;$('#cuC').value=u.c;document.querySelectorAll('.cuSw').forEach(b=>b.style.background=`linear-gradient(135deg,${u.a} 55%,${u.c} 55%)`)}
+cuPaint();
+['cuA','cuC'].forEach(id=>$('#'+id).addEventListener('input',()=>{S.cu={a:$('#cuA').value,c:$('#cuC').value};S.p='cu';save();cuPaint();paint()}));
+$('#des').addEventListener('change',e=>{S.d=e.target.value;save();paint()});
+$('#des2').addEventListener('change',e=>{S.d=e.target.value;save();paint();toast('التصميم: '+e.target.selectedOptions[0].textContent)});
+$('#pal2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.p=b.dataset.p==='cu'?'cu':+b.dataset.p;save();paint();toast('اللون: '+palOf(S.p).n)});
+$('#icSt').value=S.icSt||'n';document.body.dataset.ic=S.icSt||'n';
+$('#icSt').addEventListener('change',e=>{S.icSt=e.target.value;save();document.body.dataset.ic=S.icSt;toast('الأيقونات: '+e.target.selectedOptions[0].textContent)});
+$('#lkReset').addEventListener('click',()=>{LK={};saveLK();paint();toast('صارت كل البطاقات بالإعداد العام')});
+$('#lkRand').addEventListener('click',()=>{document.querySelectorAll('#grid .cell:not([hidden]) .card').forEach(c=>{const id=c.id.replace('card-','');LK[id]={p:Math.floor(Math.random()*PAL.length),d:DES[Math.floor(Math.random()*DES.length)].k}});saveLK();paint();toast('نُوّعت الألوان والتصاميم')});
+$('#grid').addEventListener('click',e=>{
+  const ip=e.target.closest('[data-icpick]');if(ip){const cell=ip.closest('.cell');const lb=cell&&cell.querySelector('[data-look]');if(lb&&!cell.querySelector('.lkp'))lb.click();const pn=cell&&cell.querySelector('.lkp');if(pn)pn.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const t=e.target.closest('[data-look]');
+  if(t){const cell=t.closest('.cell');let pn=cell.querySelector('.lkp');if(pn){pn.remove();return}
+    pn=document.createElement('div');pn.className='lkp';pn.dataset.id=t.dataset.look;
+    pn.innerHTML='<div class="lkh">أيقونة هذه البطاقة</div><div class="icgrid">'+Object.keys(ICON).filter(k=>k!=='x').map(k=>`<button data-li="${k}" title="${k}">${svg(k)}</button>`).join('')+EMO.map(e=>`<button data-li="e:${e}" class="emob">${e}</button>`).join('')+'</div><div class="ictools"><input class="ictxt" maxlength="3" placeholder="أو اكتب رمزًا/رقمًا" aria-label="رمز أو رقم للأيقونة"><button data-li="__t">تطبيق</button><button data-li="none">بدون أيقونة</button><button data-li="">الأيقونة الأصلية</button></div><div class="lkh">لون هذه البطاقة</div><div class="sw sm">'+PAL.map((p,i)=>`<button data-lp="${i}" style="background:linear-gradient(135deg,${p.a} 55%,${p.c} 55%)" title="${p.n}" aria-label="${p.n}"></button>`).join('')+'<button data-lp="cu" class="cuSw" title="لونك الخاص" aria-label="لونك الخاص">✎</button></div><div class="lkh">تصميم هذه البطاقة</div><select class="dsel ldsel" aria-label="تصميم هذه البطاقة"><option value="">مثل التصميم العام</option>'+DES.map(d=>`<option value="${d.k}">${d.n}</option>`).join('')+'</select><button class="lkClr" data-lclr="1">إرجاعها للإعداد العام</button>';
+    cell.querySelector('.tools').after(pn);cuPaint();paint();return}
+  const pn=e.target.closest('.lkp');if(!pn)return;const b=e.target.closest('button');if(!b)return;const id=pn.dataset.id;
+  if(b.dataset.li!=null){const o=LK[id]||{};let v=b.dataset.li;if(v==='__t'){const t=pn.querySelector('.ictxt').value.trim();if(!t)return;v='t:'+t}if(v)o.ic=v;else delete o.ic;if(!Object.keys(o).length)delete LK[id];else LK[id]=o;saveLK();const ic=document.querySelector('#card-'+CSS.escape(id)+' .ic');if(ic){ic.innerHTML=icOf(id,ic.dataset.def);ic.classList.toggle('noic',v==='none')}paint();return}
+  if(b.dataset.lclr){delete LK[id]}else{const o=LK[id]||{};if(b.dataset.lp!=null)o.p=b.dataset.lp==='cu'?'cu':+b.dataset.lp;if(b.dataset.ld)o.d=b.dataset.ld;LK[id]=o}
+  saveLK();paint()});
+$('#grid').addEventListener('change',e=>{const sel=e.target.closest('.ldsel');if(!sel)return;const id=sel.closest('.lkp').dataset.id;const o=LK[id]||{};if(sel.value)o.d=sel.value;else delete o.d;if(o.p==null&&!o.d)delete LK[id];else LK[id]=o;saveLK();paint()});
+['dept','school','principal','year','term','credit'].forEach(k=>{const el=$('#'+k);el.value=S[k];el.addEventListener('input',()=>{S[k]=el.value;save();fill()})});
+$('#logoIn').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!/^image\//.test(f.type)){toast('اختاري ملف صورة (PNG أو JPG أو SVG)');return}
+  const r=new FileReader();
+  r.onload=()=>{S.logo=String(r.result);try{localStorage.setItem('ceLogo',S.logo)}catch(err){}render();paint();toast('أُضيف الشعار إلى كل البطاقات')};
+  r.readAsDataURL(f);
+});
+$('#logoDel').addEventListener('click',()=>{S.logo='';$('#logoIn').value='';try{localStorage.removeItem('ceLogo')}catch(err){}render();paint();toast('أُزيل الشعار')});
+$('#offHd').checked=!!S.off;
+$('#offHd').addEventListener('change',e=>{S.off=e.target.checked;save();render();paint()});
+$('#showCredit').checked=!!S.showCredit;
+$('#showCredit').addEventListener('change',e=>{S.showCredit=e.target.checked;save();fill()});
+$('#gSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.g=b.dataset.v;save();segs();render()});
+$('#gSeg2').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.g=b.dataset.v;save();segs();render();toast(S.g==='m'?'الصياغة الآن للبنين':'الصياغة الآن للبنات')});
+$('#sSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.s=b.dataset.v;save();segs();render()});
+$('#pal').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.p=+b.dataset.p;save();paint()});
+$('#fAud').addEventListener('change',e=>{fA=e.target.value;fC='';applyFilter()});
+$('#fType').addEventListener('change',e=>{fT=e.target.value;fC='';applyFilter()});
+$('#fCard').addEventListener('change',e=>{fC=e.target.value;applyFilter();const el=fC&&document.getElementById(fC);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
+$('#fReset').addEventListener('click',()=>{fA='all';fT='all';fC='';applyFilter()});
+$('#addBtn').addEventListener('click',()=>{
+  custom.push({t:'عنوان البطاقة الجديدة',b:'<p class="lead">انقري هنا واكتبي نص البطاقة: تعميم، تنبيه، جدول مراجعة، أو رسالة خاصة.</p><ul class="ul"><li><i>'+svg('check')+'</i><span>النقطة الأولى</span></li><li><i>'+svg('check')+'</i><span>النقطة الثانية</span></li></ul>'});
+  saveC();fA='all';fT='all';fC='';render();
+  const last=document.querySelector('#grid .cell:last-child');if(last)last.scrollIntoView({behavior:'smooth',block:'center'});
+});
+$('#grid').addEventListener('input',e=>{
+  const el=e.target.closest('[data-ci]');if(!el)return;
+  const c=custom[+el.dataset.ci];if(!c)return;
+  if(el.dataset.f==='t')c.t=el.textContent;else c.b=el.innerHTML;saveC();
+});
+let DL=null,pending=null;
+const DLweb={save:async({filename,data})=>{const u=URL.createObjectURL(data);const a=document.createElement('a');a.href=u;a.download=filename;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);return true}};
+if(!(window.claude&&window.claude.use))DL=DLweb;
+(async()=>{try{if(window.claude&&window.claude.use)DL=await window.claude.use('downloads')}catch(e){DL=DLweb}})();
+async function saveBlob(blob,name){
+  if(!DL){return false}
+  try{await DL.save({filename:name,data:blob});toast('تم الحفظ');return true}
+  catch(err){const c=err&&err.code;toast(c==='declined'?'أُلغي الحفظ':c==='host_unavailable'?'افتحي الصفحة في المتصفح لحفظ الملف':'تعذّر الحفظ، حاولي مرة أخرى');return false}
+}
+async function cardCanvas(c){
+  digitize(c);const CW=S.orient==='l'?1123:794;const old=c.style.width;c.style.width=CW+'px';c.classList.add('shot');
+  try{if(document.fonts&&document.fonts.ready)await document.fonts.ready;return await html2canvas(c,{scale:2,backgroundColor:'#ffffff',logging:false,width:CW,windowWidth:1400})}
+  finally{c.style.width=old;c.classList.remove('shot')}
+}
+async function printCards(cards,name){
+  const M=$('#modal');$('#mImg').removeAttribute('src');$('#mDl').hidden=true;M.classList.add('on');
+  if(!window.html2canvas||!window.jspdf){$('#mMsg').textContent='تعذّر تحميل أداة الطباعة، أعيدي تحميل الصفحة.';return}
+  const LS=S.orient==='l';
+  const pdf=new window.jspdf.jsPDF({unit:'mm',format:'a4',orientation:LS?'landscape':'portrait'});
+  const PW=LS?297:210,PH=LS?210:297,Mg=8,AW=PW-2*Mg,AH=PH-2*Mg;let first=true;
+  try{
+  for(let i=0;i<cards.length;i++){
+    $('#mMsg').textContent='جارٍ تجهيز ملف الطباعة… ('+(i+1)+' من '+cards.length+')';
+    const cv=await cardCanvas(cards[i]);
+    const hMm=cv.height*AW/cv.width;
+    if(S.fit!==false||hMm<=AH*1.3){
+      if(!first)pdf.addPage();first=false;
+      let w=AW,h=hMm;if(h>AH){h=AH;w=AH*cv.width/cv.height}
+      pdf.addImage(cv.toDataURL('image/jpeg',.93),'JPEG',(PW-w)/2,Mg,w,h);
+    }else{
+      const sliceH=Math.floor(cv.width*AH/AW);
+      for(let y=0;y<cv.height;y+=sliceH){
+        const h=Math.min(sliceH,cv.height-y),s=document.createElement('canvas');s.width=cv.width;s.height=h;
+        const x=s.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,s.width,h);x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first)pdf.addPage();first=false;
+        pdf.addImage(s.toDataURL('image/jpeg',.93),'JPEG',Mg,Mg,AW,h*AW/cv.width);
+      }
+    }
+  }
+  const blob=pdf.output('blob');
+  pending={blob,name};
+  if(DL){$('#mMsg').textContent='ملف الطباعة جاهز (A4). اضغطي «تنزيل الملف» ثم افتحيه واطبعيه من جهازك.';$('#mDl').textContent='تنزيل ملف PDF';$('#mDl').hidden=false}
+  else{$('#mMsg').textContent='التنزيل غير متاح في هذا العرض. افتحي الصفحة في متصفح أو استخدمي «حفظ كصورة».'}
+  }catch(err){$('#mMsg').textContent='تعذّر إنشاء ملف الطباعة. جرّبي بطاقة واحدة أو أعيدي تحميل الصفحة.'}
+}
+$('#mDl').addEventListener('click',async()=>{if(pending&&await saveBlob(pending.blob,pending.name))$('#modal').classList.remove('on')});
+$('#pdfAll').addEventListener('click',()=>{const cs=[...document.querySelectorAll('#grid .cell:not([hidden]) .card')];if(cs.length)printCards(cs,'إنفوجرافيك-الاختبارات-المركزية.pdf')});
+function buildDocx(D,cards,o){
+  const A=(o.a||'#15445A').replace('#',''),C=(o.c||'#07A869').replace('#',''),B=(o.b||'#D8F0EF').replace('#','');
+  const R=(t,x={})=>new D.TextRun({text:arD(t),rightToLeft:true,font:{name:'Arial',hint:'cs'},size:x.size||24,sizeComplexScript:x.size||24,bold:!!x.bold,boldComplexScript:!!x.bold,color:x.color||'1D1F24'});
+  const P=(runs,x={})=>new D.Paragraph({bidirectional:true,alignment:x.center?D.AlignmentType.CENTER:undefined,spacing:{after:x.after==null?100:x.after,line:300},shading:x.fill?{type:D.ShadingType.CLEAR,fill:x.fill,color:'auto'}:undefined,children:runs});
+  const clean=t=>(t||'').replace(/\s+/g,' ').trim();
+  function runsOf(el,x={}){
+    const out=[];
+    (function walk(n,bold){
+      for(const c of n.childNodes){
+        if(c.nodeType===3){const t=c.textContent.replace(/\s+/g,' ');if(t.trim()||(t===' '&&out.length))out.push(R(t,{bold,size:x.size,color:x.color}))}
+        else if(c.nodeType===1){if(c.tagName==='SVG'||c.tagName==='svg'||c.tagName==='I')continue;if(c.tagName==='BR'){out.push(new D.TextRun({break:1}));continue}walk(c,bold||/^(B|STRONG|H\d)$/.test(c.tagName))}
+      }
+    })(el,!!x.bold);
+    return out;
+  }
+  const none={style:D.BorderStyle.NONE,size:0,color:'FFFFFF'};
+  const noB={top:none,bottom:none,left:none,right:none,insideHorizontal:none,insideVertical:none};
+  function tableOf(t){
+    const rows=[];
+    for(const tr of t.querySelectorAll('tr')){
+      const head=tr.parentNode.tagName==='THEAD',ph=tr.classList.contains('ph');
+      const cells=[...tr.children].map(td=>new D.TableCell({
+        columnSpan:td.colSpan>1?td.colSpan:undefined,
+        shading:head?{type:D.ShadingType.CLEAR,fill:A,color:'auto'}:ph?{type:D.ShadingType.CLEAR,fill:C,color:'auto'}:undefined,
+        margins:{top:60,bottom:60,left:80,right:80},
+        children:[P(runsOf(td,{bold:head||ph,size:20,color:head||ph?'FFFFFF':undefined}),{after:0})]}));
+      rows.push(new D.TableRow({tableHeader:head,children:cells}));
+    }
+    const ln={style:D.BorderStyle.SINGLE,size:4,color:B};
+    return new D.Table({visuallyRightToLeft:true,width:{size:100,type:D.WidthType.PERCENTAGE},rows,borders:{top:ln,bottom:ln,left:ln,right:ln,insideHorizontal:ln,insideVertical:ln}});
+  }
+  function body(el,out){
+    for(const n of el.children){
+      const cl=n.classList,tg=n.tagName;
+      if(tg==='TABLE'){out.push(tableOf(n));out.push(P([],{after:60}));}
+      else if(tg==='H3')out.push(P(runsOf(n,{bold:true,size:28,color:A}),{after:80}));
+      else if(cl.contains('ul')){const no=cl.contains('no');for(const li of n.children)out.push(P([R(no?'✗  ':'✔  ',{color:no?'C8372D':C,bold:true}),...runsOf(li)]));}
+      else if(cl.contains('tiles')){for(const t of n.querySelectorAll('.tile')){const b=t.querySelector('b'),p=t.querySelector('p');out.push(P([R('◆  ',{color:C}),R(clean(b&&b.textContent)+': ',{bold:true,color:A}),...(p?runsOf(p):[])],{fill:B}))}}
+      else if(cl.contains('tl')){for(const s of n.querySelectorAll('.st')){const b=s.querySelector('b'),p=s.querySelector('p');out.push(P([R('●  ',{color:C}),R(clean(b&&b.textContent),{bold:true,color:A})],{after:20}));if(p)out.push(P(runsOf(p)))}}
+      else if(cl.contains('qa')){for(const q of n.children){const b=q.querySelector('b');const rest=clean(q.textContent.replace(b?b.textContent:'',''));out.push(P([R(clean(b&&b.textContent),{bold:true,color:A})],{after:20}));out.push(P([R(rest)]))}}
+      else if(cl.contains('letter')){for(const p of n.children)out.push(P(runsOf(p,{bold:p.classList.contains('sig'),color:p.classList.contains('sig')?A:undefined}),{fill:B}))}
+      else if(cl.contains('box'))out.push(P(runsOf(n),{fill:B}));
+      else if(cl.contains('sgn')){const cells=[...n.children].map(d=>new D.TableCell({borders:noB,children:d.innerHTML.split(/<br\s*\/?>/i).map(h=>{const x=n.ownerDocument.createElement('div');x.innerHTML=h;return P([R(clean(x.textContent),{bold:true,color:A})],{center:true,after:40})})}));out.push(P([],{after:200}));out.push(new D.Table({visuallyRightToLeft:true,width:{size:100,type:D.WidthType.PERCENTAGE},borders:noB,rows:[new D.TableRow({children:cells})]}))}
+      else if(tg==='P')out.push(P(runsOf(n,{size:cl.contains('small')?18:24,color:cl.contains('small')?'6A6D74':cl.contains('sig')?A:undefined,bold:cl.contains('sig')}),{center:cl.contains('sig')&&n.style.textAlign==='center'}));
+      else if(n.children.length)body(n,out);
+      else if(clean(n.textContent))out.push(P(runsOf(n)));
+    }
+  }
+  const children=[];
+  cards.forEach((card,i)=>{
+    if(i)children.push(new D.Paragraph({children:[new D.PageBreak()]}));
+    const hd=card.querySelector('.hd'),r=hd.querySelector('.r'),l=hd.querySelector('.l');
+    const col=(el,center)=>new D.TableCell({borders:noB,width:{size:38,type:D.WidthType.PERCENTAGE},children:[...el.children].map(d=>P([R(clean(d.textContent),{bold:true,size:20,color:A})],{after:0,center}))});
+    const mid=[];
+    const bs=hd.querySelector('.bs');if(bs)mid.push(P([R(clean(bs.textContent),{size:20,color:A})],{center:true,after:40}));
+    if(o.logo)mid.push(new D.Paragraph({alignment:D.AlignmentType.CENTER,children:[new D.ImageRun({data:o.logo.data,transformation:{width:o.logo.w,height:o.logo.h}})]}));
+    else mid.push(P([R('وزارة التعليم',{bold:true,size:22,color:A})],{center:true}));
+    children.push(new D.Table({visuallyRightToLeft:true,width:{size:100,type:D.WidthType.PERCENTAGE},borders:noB,rows:[new D.TableRow({children:[col(r),new D.TableCell({borders:noB,width:{size:24,type:D.WidthType.PERCENTAGE},children:mid}),col(l)]})]}));
+    children.push(new D.Paragraph({border:{bottom:{style:D.BorderStyle.SINGLE,size:12,color:C,space:4}},children:[]}));
+    const tag=card.querySelector('.tag'),h2=card.querySelector('h2');
+    if(tag&&clean(tag.textContent))children.push(P([R(clean(tag.textContent),{size:20,color:C,bold:true})],{after:20}));
+    children.push(P([R(clean(h2.textContent),{bold:true,size:36,color:A})],{after:160}));
+    body(card.querySelector('.bd'),children);
+    const ft=card.querySelector('.ft');
+    if(ft){children.push(new D.Paragraph({border:{top:{style:D.BorderStyle.SINGLE,size:8,color:C,space:4}},spacing:{before:200},children:[]}));
+      for(const s of ft.children){const t=clean(s.textContent);if(t&&t!==':')children.push(P([R(t,{size:20,bold:!s.classList.contains('cr'),color:s.classList.contains('cr')?'555555':A})],{after:20}))}}
+  });
+  const LS=o.orient==='l';
+  return new D.Document({creator:'منصة الاختبارات المركزية ١٤٤٨هـ',title:o.title||'الاختبارات المركزية',
+    styles:{default:{document:{run:{font:'Arial',rightToLeft:true}}}},
+    sections:[{properties:{page:{size:{width:11906,height:16838,orientation:LS?D.PageOrientation.LANDSCAPE:D.PageOrientation.PORTRAIT},margin:{top:720,bottom:720,left:720,right:720}}},children}]});
+}
+function loadDocx(){return window.docx?Promise.resolve(window.docx):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/docx@8.5.0/build/index.umd.js';s.onload=()=>window.docx?res(window.docx):rej(new Error('docx'));s.onerror=rej;document.head.appendChild(s)})}
+async function logoData(){
+  if(!S.logo||!/^data:image\/(png|jpe?g|gif);base64,/.test(S.logo))return null;
+  try{const bin=atob(S.logo.split(',')[1]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const img=new Image();img.src=S.logo;try{await img.decode()}catch(e){}
+    const h=64,w=Math.min(170,Math.round(h*(img.naturalWidth||1)/(img.naturalHeight||1)));return {data:u,w,h}}catch(e){return null}
+}
+async function wordCards(cards,name){
+  const M=$('#modal');$('#mImg').removeAttribute('src');$('#mDl').hidden=true;pending=null;M.classList.add('on');
+  $('#mMsg').textContent='جارٍ تجهيز ملف Word…';
+  try{
+    const D=await loadDocx();const pal=palOf(S.p);
+    const doc=buildDocx(D,cards.filter(Boolean),{a:pal.a,b:pal.b,c:pal.c,orient:S.orient,logo:await logoData(),title:name.replace(/\.docx$/,'')});
+    const blob=await D.Packer.toBlob(doc);pending={blob,name};
+    if(DL){$('#mMsg').textContent='ملف Word جاهز وقابل للتعديل. اضغطي «تنزيل ملف Word».';$('#mDl').textContent='تنزيل ملف Word';$('#mDl').hidden=false}
+    else $('#mMsg').textContent='التنزيل غير متاح في هذا العرض. افتحي الصفحة في متصفح الجوال أو الكمبيوتر.';
+  }catch(err){$('#mMsg').textContent='تعذّر إنشاء ملف Word. تحققي من الاتصال وأعيدي المحاولة.'}
+}
+$('#wordAll').addEventListener('click',()=>{const cs=[...document.querySelectorAll('#grid .cell:not([hidden]) .card')];if(cs.length)wordCards(cs,'إنفوجرافيك-الاختبارات-المركزية.docx')});
+$('#wordNow').addEventListener('click',()=>{if(!$('#vExam').hidden){examExport('word');return}if(!$('#vLog').hidden&&window.CELog){CELog.exportAll('word');return}if(!$('#vPlan').hidden)wordCards([document.getElementById('card-plandoc')],'خطة-الاختبارات-المركزية.docx');else $('#wordAll').click()});
+const showTab=t=>{const v=['plan','log','exam','media'].includes(t)?t:'cards';$('#vMedia').hidden=v!=='media';if(v==='media')renderMedia();$('#vExam').hidden=v!=='exam';$('#vPlan').hidden=v!=='plan';$('#vCards').hidden=v!=='cards';$('#vLog').hidden=v!=='log';document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===v))};
+$('.tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.t==='set'){openSet();return}showTab(b.dataset.t);try{const hd=document.querySelector('header.top');const top=hd.offsetTop+hd.offsetHeight;if(window.scrollY>top)window.scrollTo({top,behavior:'auto'})}catch(err){}const h=b.dataset.t==='cards'?'':b.dataset.t;try{history.replaceState(null,'','#'+h)}catch(err){location.hash=h}});
+window.addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
+const MEDIA=[
+ {k:'students',ic:'🎓',t:()=>'اللقاء التعريفي بالاختبارات المركزية',d:()=>g('للطلاب','للطالبات')+' – ١١ شريحة: المفهوم، الأهداف، الصفوف والمواد، الاستعداد، ليلة الاختبار ويومه، استراتيجيات الإجابة، الأمانة.',len:'دقيقة و٩ ثوانٍ'},
+ {k:'parents',ic:'👨‍👩‍👧',t:()=>'دور الأسرة في الاستعداد للاختبارات المركزية',d:()=>'لأولياء الأمور – ٩ شرائح: التعريف، أهميتها، إرشادات الوزارة قبل الاختبارات وبعدها، بيئة البيت، صباح الاختبار، كلمات تبني.',len:'٥٧ ثانية'},
+ {k:'motivation',ic:'⭐',t:()=>g('رسالة إلى بطل الاختبارات المركزية','رسالة إلى بطلة الاختبارات المركزية'),d:()=>'فيديو تحفيزي قصير – ٧ شرائح بعبارات تحفيزية، يصلح للإذاعة والواتساب.',len:'٣٠ ثانية'}];
+function renderMedia(){const G=S.g==='f'?'f':'m';$('#mTip').innerHTML='💡 ملف PowerPoint قابل للتعديل: '+g('اكتب اسم المدرسة والمقدّم، وغيّر ما تشاء','اكتبي اسم المدرسة والمقدّمة، وغيّري ما تشائين')+'، ثم '+g('احفظه','احفظيه')+' فيديو من PowerPoint: <b>ملف ← تصدير ← إنشاء فيديو</b>. الانتقالات والتوقيت جاهزة في الملف.';$('#mNote').textContent='النسخة الظاهرة: '+(G==='f'?'للبنات':'للبنين')+' (تتغير حسب اختيار بنين/بنات في الإعدادات).';
+  const q=new URLSearchParams({g:G,dept:S.dept||'',school:S.school||'',p:S.principal||''}).toString();
+  const anim=`<article class="mcard mwide"><div class="afr"><iframe id="animFr" src="anim.html?${q}" title="عرض متحرك" allow="fullscreen" allowfullscreen loading="lazy"></iframe></div><div class="mbody"><h3>🎬 عرض متحرك: الاختبارات المركزية</h3><p>عرض بأيقونات ورسوم متحركة لكل شريحة (١٤ مشهدًا)، تظهر فيه بيانات مدرستك من الإعدادات تلقائيًا. ${g('شغّله','شغّليه')} على شاشة الفصل أو في الإذاعة بملء الشاشة.</p><p class="count">مدة العرض: دقيقة و١٣ ثانية</p><div class="mbtns"><button data-afs="1">تشغيل بملء الشاشة</button><button data-mv="central-anim-${G}">تنزيل الفيديو (نسخة عامة بلا اسم مدرسة)</button></div></div></article>`;
+  $('#mGrid').innerHTML=anim+MEDIA.map(m=>`<article class="mcard"><video controls preload="metadata" playsinline src="${m.k}-${G}.mp4"></video><div class="mbody"><h3>${m.ic} ${m.t()}</h3><p>${m.d()}</p><p class="count">مدة الفيديو: ${m.len}</p><div class="mbtns"><button data-mv="${m.k}-${G}">تنزيل الفيديو</button><button data-mp="${m.k}-${G}" class="w">تنزيل PowerPoint (قابل للتعديل)</button></div></div></article>`).join('')}
+async function mediaDl(name,blob,label){const M=$('#modal');$('#mImg').removeAttribute('src');M.classList.add('on');pending={blob,name};if(DL){$('#mMsg').textContent=label+' جاهز.';$('#mDl').textContent='تنزيل';$('#mDl').hidden=false}else{$('#mMsg').textContent=g('التنزيل غير متاح في هذا العرض. افتح الصفحة في Safari أو Chrome.','التنزيل غير متاح في هذا العرض. افتحي الصفحة في Safari أو Chrome.');$('#mDl').hidden=true}}
+$('#vMedia').addEventListener('click',async e=>{if(e.target.closest('[data-afs]')){const f=document.getElementById('animFr');if(f){(f.requestFullscreen||f.webkitRequestFullscreen||function(){}).call(f)}return}const v=e.target.closest('[data-mv]'),p=e.target.closest('[data-mp]');if(!v&&!p)return;
+  const M=$('#modal');$('#mImg').removeAttribute('src');$('#mDl').hidden=true;M.classList.add('on');$('#mMsg').textContent='جارٍ التجهيز…';
+  try{if(v){const r=await fetch(''+v.dataset.mv+'.mp4');const b=await r.blob();await mediaDl(v.dataset.mv+'.mp4',new Blob([b],{type:'video/mp4'}),'الفيديو')}
+  else{const k=p.dataset.mp;if(!(window.CEDECK&&window.CEDECK[k]))await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=''+k+'-ppt.js';sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+   const bin=atob(window.CEDECK[k]);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+   await mediaDl(k+'.pptx',new Blob([u],{type:'application/vnd.openxmlformats-officedocument.presentationml.presentation'}),'ملف PowerPoint')}}
+  catch(err){$('#mMsg').textContent=g('تعذّر التجهيز، أعد المحاولة.','تعذّر التجهيز، أعيدي المحاولة.')}});
+window.addEventListener('error',ev=>{try{const m=String(ev.message||'').slice(0,120);const v=document.getElementById('verSt');if(v)v.textContent='الإصدار 7 – خطأ: '+m}catch(e){}});
+showTab(location.hash.slice(1));
+$('#vPlan').addEventListener('click',e=>{
+  if(!e.target.closest('#addRow'))return;
+  const tb=document.querySelector('#phaseT tbody');if(!tb)return;
+  const n=tb.querySelectorAll('tr:not(.ph)').length+1;
+  const tr=document.createElement('tr');tr.innerHTML='<td>'+n+'</td><td>اكتبي الإجراء</td><td>........</td><td>........</td><td>........</td>';
+  tb.appendChild(tr);tr.cells[1].focus();keepEdit(document.getElementById('card-plandoc'));toast('أُضيف صف في آخر الجدول');
+});
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('.tools button');if(!b)return;
+  if(b.dataset.del){custom.splice(+b.dataset.del,1);saveC();render();toast('حُذفت البطاقة');return}
+  if(b.dataset.copy){
+    const c=document.getElementById(b.dataset.copy);
+    const t=[c.querySelector('h2').innerText,c.querySelector('.bd').innerText.replace(/\n{2,}/g,'\n'),'— '+S.school].join('\n\n');
+    try{await navigator.clipboard.writeText(t);toast('نُسخ النص، الصقيه في واتساب أو تيليجرام')}catch(err){toast('تعذّر النسخ في هذا المتصفح')}
+    return;
+  }
+  if(b.dataset.ppt){pptCards([document.getElementById(b.dataset.ppt)],'الاختبارات-المركزية-'+(b.dataset.ppt==='card-plandoc'?'الخطة':'بطاقة')+'.pptx');return}
+  if(b.dataset.word){wordCards([document.getElementById(b.dataset.word)],'الاختبارات-المركزية-'+(b.dataset.word==='card-plandoc'?'الخطة':'بطاقة')+'.docx');return}
+  if(b.dataset.pdf){printCards([document.getElementById(b.dataset.pdf)],'الاختبارات-المركزية-'+(b.dataset.pdf==='card-plandoc'?'الخطة':'بطاقة')+'.pdf');return}
+  if(b.dataset.img){
+    const c=document.getElementById(b.dataset.img);
+    $('#mImg').removeAttribute('src');$('#mDl').hidden=true;pending=null;$('#mMsg').textContent='جارٍ تجهيز الصورة…';$('#modal').classList.add('on');
+    if(!window.html2canvas){$('#mMsg').textContent='تعذّر تحميل أداة الصور. التقطي صورة للشاشة بدلًا من ذلك.';return}
+    c.classList.add('shot');
+    try{
+      if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+      const cv=await html2canvas(c,{scale:2.5,backgroundColor:'#ffffff',useCORS:true,logging:false});
+      $('#mImg').src=cv.toDataURL('image/png');
+      if(DL){cv.toBlob(bl=>{pending={blob:bl,name:'الاختبارات-المركزية.png'};$('#mDl').textContent='تنزيل الصورة';$('#mDl').hidden=false},'image/png')}
+      $('#mMsg').textContent='الصورة جاهزة بدقة عالية: اضغطي عليها مطوّلًا (أو بالزر الأيمن) واختاري «حفظ الصورة».';
+    }catch(err){$('#mMsg').textContent='تعذّر إنشاء الصورة. التقطي صورة للشاشة بدلًا من ذلك.'}
+    c.classList.remove('shot');
+  }
+});
+$('#mClose').addEventListener('click',()=>$('#modal').classList.remove('on'));
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal')$('#modal').classList.remove('on')});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#modal').classList.remove('on')});
+
+const openSet=()=>{$('#settings').classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>$('#dept').focus(),50)};
+const closeSet=()=>{$('#settings').classList.remove('on');document.body.style.overflow='';mark()};
+$('#openSet').addEventListener('click',openSet);
+$('#setClose').addEventListener('click',closeSet);
+const goHome=()=>{if($('#settings').classList.contains('on'))closeSet();showTab('cards');try{history.replaceState(null,'','#')}catch(err){}window.scrollTo({top:0,behavior:'smooth'})};
+$('#setHome').addEventListener('click',goHome);
+$('#goHome').addEventListener('click',e=>{e.stopPropagation();goHome()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#settings').classList.contains('on'))closeSet()});
+$('#resetTxt').addEventListener('click',()=>{edits={};saveE();render();paint();toast('أُعيدت النصوص الافتراضية')});
+$('#printNow').addEventListener('click',()=>{if(!$('#vExam').hidden){examExport('pdf');return}if(!$('#vLog').hidden&&window.CELog){CELog.exportAll('pdf');return}if(!$('#vPlan').hidden){printCards([document.getElementById('card-plandoc')],'خطة-الاختبارات-المركزية.pdf')}else $('#pdfAll').click()});
+$('#backup').addEventListener('click',async()=>{
+  const data=JSON.stringify({app:'central-exams',v:1,S,custom,edits,look:LK,shots:SH,exam:EX,log:window.CELog?CELog.get():null},null,1);
+  if(!DL){try{await navigator.clipboard.writeText(data);toast('التنزيل غير متاح هنا؛ نُسخت النسخة نصًا')}catch(e){toast('افتحي الصفحة في المتصفح لحفظ النسخة')}return}
+  saveBlob(new Blob([data],{type:'application/json'}),'منصة-الاختبارات-المركزية-نسخة.json');
+});
+$('#restore').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const o=JSON.parse(String(r.result));if(o.app!=='central-exams')throw 0;
+    Object.assign(S,o.S||{});custom=Array.isArray(o.custom)?o.custom:[];edits=o.edits&&typeof o.edits==='object'?o.edits:{};if(o.log&&window.CELog)CELog.set(o.log);if(o.look&&typeof o.look==='object'){LK=o.look;saveLK()}if(o.shots&&typeof o.shots==='object'){SH=o.shots;try{localStorage.setItem('ceShots',JSON.stringify(SH))}catch(e){}}if(o.exam&&Array.isArray(o.exam.rows)){EX=o.exam;saveX()}
+    try{if(S.logo)localStorage.setItem('ceLogo',S.logo)}catch(err){}
+    save();saveC();saveE();
+    ['dept','school','principal','year','term','credit'].forEach(k=>{$('#'+k).value=S[k]||''});$('#showCredit').checked=!!S.showCredit;$('#offHd').checked=!!S.off;
+    segs();render();paint();toast('استُعيدت النسخة بنجاح')}catch(err){toast('الملف ليس نسخة من هذه المنصة')}
+    e.target.value=''};
+  r.readAsText(f);
+});
+const oSync=()=>document.querySelectorAll('#oSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.orient||'p')));
+$('#oSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.orient=b.dataset.v;save();oSync()});
+$('#fitOne').checked=S.fit!==false;
+$('#fitOne').addEventListener('change',e=>{S.fit=e.target.checked;save()});
+let wipeArm=false,wipeT=null;
+$('#wipe').addEventListener('click',e=>{
+  const b=e.currentTarget;
+  if(!wipeArm){wipeArm=true;b.textContent='اضغطي مرة أخرى للتأكيد';clearTimeout(wipeT);wipeT=setTimeout(()=>{wipeArm=false;b.textContent='حذف كل البيانات'},4000);return}
+  wipeArm=false;b.textContent='حذف كل البيانات';
+  try{['ceStudio2','ceCustom','ceEdits','ceLogo','ceExam2','ceExam3','ceLook','ceShots'].forEach(k=>localStorage.removeItem(k))}catch(err){}
+  S=Object.assign({},DEF);S.logo='';custom=[];edits={};EX=exDef();try{localStorage.removeItem('ceLog')}catch(err){}if(window.CELog)CELog.set(null);
+  ['dept','school','principal','year','term','credit'].forEach(k=>{$('#'+k).value=S[k]||''});$('#showCredit').checked=!!S.showCredit;$('#offHd').checked=false;$('#fitOne').checked=true;
+  segs();oSync();render();paint();toast('حُذفت كل البيانات');
+});
+function arD(t){return S.digits==='en'?String(t):String(t).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])}
+function enD(t){return String(t).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
+const UIW=[['اكتبي', 'اكتب'], ['اختاري', 'اختر'], ['احفظيها', 'احفظها'], ['انسخي', 'انسخ'], ['استخدمي', 'استخدم'], ['اضغطي', 'اضغط'], ['ابدئي', 'ابدأ'], ['انقري', 'انقر'], ['افتحي', 'افتح'], ['أعيدي', 'أعد'], ['افتحيه', 'افتحه'], ['الصقيه', 'الصقه'], ['التقطي', 'التقط'], ['أوقفي', 'أوقف'], ['ألصقيها', 'ألصقها'], ['أضيفي', 'أضف'], ['ارصدي', 'ارصد'], ['عبّئي', 'عبّئ'], ['راجعي', 'راجع'], ['حمّلي', 'حمّل'], ['لديكِ', 'لديك'], ['حاولي', 'حاول'], ['جرّبي', 'جرّب'], ['عدّلي', 'عدّل'], ['رغبتِ', 'رغبتَ'], ['اقرئي', 'اقرأ'], ['اطبعي', 'اطبع'], ['نزّلي', 'نزّل'], ['اكتبيه', 'اكتبه'], ['احفظي', 'احفظ'], ['تقدرين', 'تقدر'], ['أغلقي', 'أغلق'], ['اسحبي', 'اسحب'], ['غيّري', 'غيّر'], ['أدخلي', 'أدخل'], ['ضعي', 'ضع'], ['شاركي', 'شارك'], ['أرسلي', 'أرسل'], ['ارفعي', 'ارفع'], ['اختاريه', 'اختره']];
+const AR='\u0600-\u06FF';
+const UIF=new RegExp('(^[وف]?|[^'+AR+'][وف]?)('+UIW.map(p=>p[0]).sort((a,b)=>b.length-a.length).join('|')+')(?=[^'+AR+']|$)','g');
+const UIM=new RegExp('(^[وف]?|[^'+AR+'][وف]?)('+UIW.map(p=>p[1]).sort((a,b)=>b.length-a.length).join('|')+')(?=[^'+AR+']|$)','g');
+const UIFt=new RegExp(UIF.source),UIMt=new RegExp(UIM.source);
+const F2M=Object.fromEntries(UIW),M2F=Object.fromEntries(UIW.map(p=>[p[1],p[0]]));
+function uiG(t){return S.g==='m'?t.replace(UIF,(x,a,w)=>a+F2M[w]):t.replace(UIM,(x,a,w)=>a+M2F[w])}
+function digitize(root){
+  const conv0=S.digits==='en'?enD:arD;const conv=t=>conv0(t);
+  const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>{const p=n.parentNode;if(!p)return 2;if(/^(SCRIPT|STYLE|TEXTAREA|INPUT|OPTION)$/.test(p.nodeName))return 2;const ce=p.closest&&p.closest('[contenteditable]');if(ce&&ce.contains(document.activeElement))return 2;return (/[0-9٠-٩]/.test(n.nodeValue)||(!p.closest('.card')&&(UIFt.test(n.nodeValue)||UIMt.test(n.nodeValue))))?1:2}});
+  const list=[];while(w.nextNode())list.push(w.currentNode);
+  for(const n of list){let v=conv(n.nodeValue);const pe=n.parentNode;if(pe&&pe.closest&&!pe.closest('.card,[contenteditable]'))v=uiG(v);if(v!==n.nodeValue)n.nodeValue=v}
+}
+let dgT=null;
+new MutationObserver(()=>{clearTimeout(dgT);dgT=setTimeout(()=>digitize(document.body),60)}).observe(document.body,{childList:true,subtree:true,characterData:true});
+document.addEventListener('focusout',e=>{if(e.target.closest&&e.target.closest('[contenteditable]'))setTimeout(()=>digitize(document.body),0)});
+const dSync=()=>document.querySelectorAll('#dSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===(S.digits||'ar')));
+$('#dSeg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.digits=b.dataset.v;save();dSync();digitize(document.body)});
+dSync();
+/* جدول الاختبارات النهائية (داخل الصفحة) */
+let EX=null;try{EX=JSON.parse(localStorage.getItem('ceExam3')||'null')}catch(e){}
+function exDef(){
+  const Pp=S.s==='p';
+  const cols=Pp?['الثالث الابتدائي','الرابع الابتدائي','الخامس الابتدائي','السادس الابتدائي']:['الأول المتوسط','الثاني المتوسط','الثالث المتوسط'];
+  const T=Pp?{sci:[3],ar:[0,3],ma:[0,3],en:[3]}:{sci:[2],ar:[2],ma:[2],en:[2]};
+  const cell=()=>cols.map(()=>''),e=()=>cols.map(()=>''),ev=Pp?' + تقويمات للصفين الأول والثاني':'',AR=Pp?'لغتي':'اللغة العربية';
+  const rows=[['الأحد','يوم دراسي + اختبار نظري'+ev,e()],['الاثنين','يوم دراسي'+ev,e()],['الثلاثاء','يوم دراسي + اختبار مركزي (العلوم)'+ev,cell(T.sci,'العلوم')],['الأربعاء','يوم دراسي + اختبار نظري'+ev,e()],['الخميس','يوم دراسي + اختبار مركزي ('+AR+')'+ev,cell(T.ar,AR)],['الأحد','يوم دراسي + اختبار مركزي (الرياضيات) + اختبار نظري',cell(T.ma,'الرياضيات')],['الاثنين','يوم دراسي + اختبار مركزي (اللغة الإنجليزية) + اختبار نظري',cell(T.en,'اللغة الإنجليزية')],['الثلاثاء','يوم دراسي + الدور الثاني',e()],['الأربعاء','يوم دراسي + الدور الثاني',e()],['الخميس','يوم دراسي + الدور الثاني',e()]];
+  return {stage:S.s,title:'جدول الاختبارات النهائية',term:S.term||'الفصل الدراسي الأول',cols,rows:rows.map(([day,proc,cells])=>({day,date:'',proc,cells})),note:'يُعتمد الجدول وفق التعميم الصادر من إدارة التعليم.'};
+}
+if(!EX||!Array.isArray(EX.rows))EX=exDef();
+const saveX=()=>{try{localStorage.setItem('ceExam3',JSON.stringify(EX))}catch(e){}mark()};
+const xi=(k,v,st)=>`<input data-x="${k}" value="${esc(v==null?'':v)}"${st?` style="${st}"`:''}>`;
+function examCard(){const R=g('مدير المدرسة','مديرة المدرسة');return {id:'exam',a:'exam',tag:S.year||'1448هـ',ic:'cal',t:EX.title+' – '+EX.term+' – المرحلة '+(S.s==='p'?'الابتدائية':'المتوسطة'),b:()=>`<table class="pt3"><thead><tr><th>م</th><th>اليوم</th><th>التاريخ</th>${EX.cols.map(c=>`<th>${esc(c)}</th>`).join('')}</tr></thead><tbody>${EX.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.day)}</td><td>${esc(r.date||'....../....../1448هـ')}</td>${EX.cols.map((c,j)=>`<td>${esc(r.cells[j]||'')}</td>`).join('')}</tr>`).join('')}</tbody></table>${EX.note?`<p class="small">${esc(EX.note)}</p>`:''}<div class="sgn"><div>${g('وكيل شؤون الطلاب','وكيلة شؤون الطالبات')}<br>........</div><div>${g('وكيل الشؤون التعليمية','وكيلة الشؤون التعليمية')}<br>........</div><div>${R}<br><span data-k="principal"></span></div></div>`}}
+function examPrev(){const box=$('#examPrev');if(!box)return;box.innerHTML=cardHTML(examCard(),0,false).replace(/<div class="tools">[\s\S]*?<\/div><\/div>$/,'</div>');box.querySelectorAll('[contenteditable]').forEach(x=>x.removeAttribute('contenteditable'));fill();paint()}
+function renderExam2(){
+  const box=$('#examBox');if(!box)return;
+  box.innerHTML=`<div class="xf"><label>عنوان الجدول${xi('title',EX.title)}</label><label>الفصل الدراسي${xi('term',EX.term)}</label></div>
+  <div class="xs"><table class="xt"><thead><tr><th>م</th><th>اليوم</th><th>التاريخ</th>${EX.cols.map((c,j)=>`<th>${xi('cols|'+j,c)}<button class="xx" data-xa="delc" data-i="${j}" aria-label="حذف العمود">✕</button></th>`).join('')}<th></th></tr></thead><tbody>
+  ${EX.rows.map((r,i)=>`<tr><td>${i+1}</td><td>${xi('rows|'+i+'|day',r.day,'width:90px')}</td><td>${xi('rows|'+i+'|date',r.date,'width:110px')}</td>${EX.cols.map((c,j)=>`<td>${xi('rows|'+i+'|cells|'+j,r.cells[j],'min-width:100px')}</td>`).join('')}<td><button class="xx" data-xa="delr" data-i="${i}" aria-label="حذف اليوم">✕</button></td></tr>`).join('')}
+  </tbody></table></div>
+  <div class="xa"><button data-xa="addr">＋ إضافة يوم</button><button data-xa="addc">＋ إضافة صف دراسي</button><button data-xa="reset">إعادة القالب حسب المرحلة</button></div>
+  <div class="xf" style="margin-top:12px"><label style="grid-column:1/-1">ملاحظة أسفل الجدول${xi('note',EX.note)}</label></div>`;
+  examPrev();
+}
+let xT=null;
+$('#examBox').addEventListener('input',e=>{const t=e.target;if(!t.dataset.x)return;const a=t.dataset.x.split('|');let o=EX;for(let i=0;i<a.length-1;i++)o=o[a[i]];o[a[a.length-1]]=t.value;saveX();clearTimeout(xT);xT=setTimeout(examPrev,350)});
+$('#examBox').addEventListener('click',e=>{const b=e.target.closest('button[data-xa]');if(!b)return;const a=b.dataset.xa,i=+b.dataset.i;
+  if(a==='addr')EX.rows.push({day:'',date:'',proc:'',cells:EX.cols.map(()=>'')});
+  if(a==='delr')EX.rows.splice(i,1);
+  if(a==='addc'){EX.cols.push('صف جديد');EX.rows.forEach(r=>r.cells.push(''))}
+  if(a==='delc'){EX.cols.splice(i,1);EX.rows.forEach(r=>r.cells.splice(i,1))}
+  if(a==='reset'){if(!b.dataset.arm){b.dataset.arm='1';b.textContent='اضغطي مرة أخرى للتأكيد';setTimeout(()=>{if(b.isConnected){delete b.dataset.arm;b.textContent='إعادة القالب حسب المرحلة'}},4000);return}EX=exDef()}
+  saveX();renderExam2()});
+const examExport=f=>{examPrev();const c=document.getElementById('card-exam');if(!c)return;digitize(c);const n='جدول-الاختبارات-النهائية-1448';return f==='word'?wordCards([c],n+'.docx'):f==='ppt'?pptCards([c],n+'.pptx'):printCards([c],n+'.pdf')};
+$('#xPpt').addEventListener('click',()=>examExport('ppt'));
+$('#xWord').addEventListener('click',()=>examExport('word'));
+$('#xPdf').addEventListener('click',()=>examExport('pdf'));
+function loadPpt(){return window.PptxGenJS?Promise.resolve(window.PptxGenJS):new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js';s.onload=()=>window.PptxGenJS?res(window.PptxGenJS):rej(new Error('ppt'));s.onerror=rej;document.head.appendChild(s)})}
+async function pptCards(cards,name){
+  const M=$('#modal');$('#mImg').removeAttribute('src');$('#mDl').hidden=true;pending=null;M.classList.add('on');
+  $('#mMsg').textContent='جارٍ تجهيز ملف PowerPoint…';
+  try{
+    if(!window.html2canvas)throw new Error('h2c');
+    const P=await loadPpt();const pp=new P();const LS=S.orient==='l';
+    pp.defineLayout({name:'A4X',width:LS?11.69:8.27,height:LS?8.27:11.69});pp.layout='A4X';pp.rtlMode=true;pp.title=name.replace(/\.pptx$/,'');
+    const PW=LS?11.69:8.27,PH=LS?8.27:11.69,Mg=0.25,AW=PW-2*Mg,AH=PH-2*Mg;
+    cards=cards.filter(Boolean);
+    for(let i=0;i<cards.length;i++){
+      $('#mMsg').textContent='جارٍ تجهيز ملف PowerPoint… ('+(i+1)+' من '+cards.length+')';
+      const cv=await cardCanvas(cards[i]);
+      const hIn=cv.height*AW/cv.width;
+      if(hIn<=AH*1.3||S.fit!==false){let w=AW,h=hIn;if(h>AH){h=AH;w=AH*cv.width/cv.height}
+        pp.addSlide().addImage({data:cv.toDataURL('image/jpeg',.9),x:(PW-w)/2,y:Mg,w,h})}
+      else{const sliceH=Math.floor(cv.width*AH/AW);
+        for(let y=0;y<cv.height;y+=sliceH){const h=Math.min(sliceH,cv.height-y),c2=document.createElement('canvas');c2.width=cv.width;c2.height=h;const x=c2.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c2.width,h);x.drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+          pp.addSlide().addImage({data:c2.toDataURL('image/jpeg',.9),x:Mg,y:Mg,w:AW,h:h*AW/cv.width})}}
+    }
+    const blob=await pp.write({outputType:'blob'});pending={blob,name};
+    if(DL){$('#mMsg').textContent='ملف PowerPoint جاهز: كل بطاقة في شريحة بمقاس A4. اضغطي «تنزيل الملف».';$('#mDl').textContent='تنزيل ملف PowerPoint';$('#mDl').hidden=false}
+    else $('#mMsg').textContent='التنزيل غير متاح في هذا العرض. افتحي الصفحة في متصفح الجوال أو الكمبيوتر.';
+  }catch(err){$('#mMsg').textContent='تعذّر إنشاء ملف PowerPoint. تحققي من الاتصال وأعيدي المحاولة.'}
+}
+function loadForm(k){const v=k==='doc'?'DOCX':'PPTX';if(window.CEFORMS&&window.CEFORMS[v])return Promise.resolve(window.CEFORMS[v]);return new Promise((res,rej)=>{const sc=document.createElement('script');sc.src='forms-1448-'+k+'.js';sc.onload=()=>window.CEFORMS&&window.CEFORMS[v]?res(window.CEFORMS[v]):rej();sc.onerror=rej;document.head.appendChild(sc)})}
+async function getForms(k){k=k==='doc'?'doc':'ppt';
+  const M=$('#modal');$('#mImg').removeAttribute('src');$('#mDl').hidden=true;pending=null;M.classList.add('on');
+  $('#mMsg').textContent='جارٍ تجهيز ملحق النماذج…';
+  try{const b64=await loadForm(k);const bin=atob(b64);const u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    const isD=k==='doc';const blob=new Blob([u],{type:isD?'application/vnd.openxmlformats-officedocument.wordprocessingml.document':'application/vnd.openxmlformats-officedocument.presentationml.presentation'});window.__f=blob;
+    pending={blob,name:'ملحق-نماذج-سجل-الاختبارات-1448.'+(isD?'docx':'pptx')};
+    if(DL){$('#mMsg').textContent='ملحق نماذج سجل الاختبارات (النماذج ١٨–٥٣) جاهز بصيغة '+(isD?'Word':'PowerPoint')+'. اضغطي «تنزيل» ثم عبّئي بيانات مدرستك.';$('#mDl').textContent=isD?'تنزيل الملحق Word':'تنزيل الملحق PowerPoint';$('#mDl').hidden=false}
+    else $('#mMsg').textContent='التنزيل غير متاح في هذا العرض. افتحي الصفحة في متصفح الجوال أو الكمبيوتر.'}
+  catch(e){$('#mMsg').textContent='تعذّر تحميل ملحق النماذج، أعيدي المحاولة.'}
+}
+$('#pptAll').addEventListener('click',()=>{const cs=[...document.querySelectorAll('#grid .cell:not([hidden]) .card')];if(cs.length)pptCards(cs,'إنفوجرافيك-الاختبارات-المركزية.pptx')});
+$('#pptNow').addEventListener('click',()=>{if(!$('#vExam').hidden){examExport('ppt');return}if(!$('#vLog').hidden&&window.CELog){CELog.exportAll('ppt');return}if(!$('#vPlan').hidden){pptCards([document.getElementById('card-plandoc')],'خطة-الاختبارات-المركزية.pptx');return}$('#pptAll').click()});
+window.CE={get S(){return S},g,esc,cardHTML,printCards,wordCards,pptCards,getForms,toast,fill,paint,mark};
+oSync();
+segs();render();paint();
+if(firstRun)openSet();
+}
+</script>
+<footer class="sitefoot"><div class="wrap"><b>منصة الاختبارات المركزية ١٤٤٨هـ</b><span>إعداد وتصميم: أ. هديه العطوي</span><span class="fsub">المتوسطة الثامنة والعشرون – تعليم تبوك</span></div></footer>
+<script src="log-1448d.js"></script>
+</body>
+</html>
